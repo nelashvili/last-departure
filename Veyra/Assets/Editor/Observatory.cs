@@ -261,7 +261,9 @@ public static class Observatory {
         PlayerSettings.productName="Last Departure";
         PlayerSettings.fullScreenMode=FullScreenMode.Windowed;
         PlayerSettings.defaultScreenWidth=1280;PlayerSettings.defaultScreenHeight=720;
-        var scenes=new[]{Dir+"Overlook.unity",File.Exists("Assets/Integrated.unity")?"Assets/Integrated.unity":"Assets/Look.unity"};
+        var list=new List<string>{Dir+"Overlook.unity",File.Exists("Assets/Integrated.unity")?"Assets/Integrated.unity":"Assets/Look.unity"};
+        if(File.Exists(Dir+"Hangar/Hangar.unity"))list.Add(Dir+"Hangar/Hangar.unity");
+        var scenes=list.ToArray();
         var report=BuildPipeline.BuildPlayer(scenes,System.Environment.GetEnvironmentVariable("DEPARTURE_OUTPUT")??"../Last Departure.app",BuildTarget.StandaloneOSX,BuildOptions.None);
         if(report.summary.result!=UnityEditor.Build.Reporting.BuildResult.Succeeded)throw new System.Exception(report.summary.result.ToString());
     }

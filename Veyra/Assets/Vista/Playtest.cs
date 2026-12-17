@@ -179,4 +179,24 @@ public sealed partial class Departure {
         arsenal.AutoFire=false;arsenal.AutoAim=false;
         Debug.Log("VIEWMODEL COMPLETE");
     }
+    // Scene tour: DEPARTURE_CHECK=<dir> DEPARTURE_TOUR=<build index> (batch). Captures fixed viewpoints.
+    IEnumerator Tour(string dir,int index){
+        Transit(index);
+        while(inTransit)yield return null;
+        for(int i=0;i<40;i++)yield return null;
+        walk.enabled=false;var cc=walk.GetComponent<CharacterController>();cc.enabled=false;
+        var views=index==2?new[]{(new V(0,.05f,-33),new V(0,1.5f,0)),(new V(0,.05f,-25),new V(0,3,15)),(new V(-15,.05f,-25),new V(5,2,0)),
+            (new V(16,.05f,-24),new V(0,2,0)),(new V(0,.05f,-6),new V(0,3,18)),(new V(-18.6f,6.1f,-12),new V(8,1,0)),
+            (new V(12,.05f,-12),new V(8,2,-4)),(new V(0,.05f,4),new V(0,1.8f,12)),(new V(17,.05f,8),new V(30,5,4))}
+            :new[]{(walk.transform.position,walk.transform.position+walk.transform.forward)};
+        int k=0;
+        foreach(var (pos,look) in views){
+            walk.transform.position=pos;var d=look-(pos+V.up*1.61f);
+            walk.transform.rotation=Quaternion.Euler(0,Mathf.Atan2(d.x,d.z)*Mathf.Rad2Deg,0);
+            eye.transform.localRotation=Quaternion.Euler(-Mathf.Asin(d.normalized.y)*Mathf.Rad2Deg,0,0);
+            for(int i=0;i<4;i++)yield return null;
+            yield return Shot($"Tour{index}_{k++:D2}");
+        }
+        Debug.Log("TOUR COMPLETE");
+    }
 }

@@ -9,7 +9,7 @@ using System.Collections.Generic;
 // in the active scene, so a scene load cleans it up.
 public static class Cast {
     // phases, mirrored from Departure.Phase
-    const int Broker=0,Leads=1,Gate=2,Ryn=3,Ledger=4,Ambush=5,Pod=6,Hold=7,Verdict=8,Return=9,Lockdown=10,Gatehold=11,Escape=12,End=13;
+    const int Broker=0,Leads=1,Gate=2,Ryn=3,Ledger=4,Ambush=5,Pod=6,Hold=7,Verdict=8,Return=9,Lockdown=10,Gatehold=11,Escape=12,Hangar=13,Stranger=14,Ramp=15,End=16;
     const float SiteRadius=1.7f;
 
     sealed class Actor{public string id;public Rig rig;public CastLife life;public GameObject go;public Collider col;}
@@ -31,17 +31,18 @@ public static class Cast {
         return null;
     }
 
-    public static void Stage(bool cargo,int phase,int boarded=0){
+    public static void Stage(bool cargo,int phase,int boarded=0,bool hangar=false){
         var scene=SceneManager.GetActiveScene();
         if(!root||builtScene!=scene.handle||builtCargo!=cargo){
             actors.Clear();groups.Clear();
             var g=new GameObject("Cast");SceneManager.MoveGameObjectToScene(g,scene);root=g.transform;
             builtScene=scene.handle;builtCargo=cargo;
-            if(cargo)BuildFreight();else BuildLounge();
+            if(hangar)BuildHangar();else if(cargo)BuildFreight();else BuildLounge();
         }
         var cam=Camera.main;CastLife.Viewer=cam?cam.transform:null;
         lastPhase=phase;
-        if(cargo)PhaseFreight(phase);else {
+        if(hangar)PhaseHangar(phase);
+        else if(cargo)PhaseFreight(phase);else {
             PhaseLounge(phase);
             Show("family",phase!=End && boarded<6);
             actors["talla"].go.SetActive(boarded==0);
@@ -265,6 +266,42 @@ public static class Cast {
             Lamp(g,new Vector3(.9f,1.6f,12.3f),new Color(.55f,.8f,1f),.8f,2.6f);
         }
     }
+    // ------------------------------------------------------------------ Hangar Three
+    static Persona PDock()=>new Persona{height=1.78f,girth=1.08f,skin=Hex(0x8A5E44),hair=Hex(0x2A211B),style=HairStyle.Crop,garb=Garb.Jacket,
+        top=Hex(0xB8742A),under=Hex(0x3C4046),legs=Hex(0x3E4652),shoes=Hex(0x2A2A2C),accent=Hex(0xE0B21E),eyes=Hex(0x3A2E26)};
+    static Persona PStranger()=>new Persona{height=1.84f,girth=.96f,skin=Hex(0x9A7A66),hair=Hex(0x141210),style=HairStyle.Short,garb=Garb.Coat,
+        top=Hex(0x16171A),under=Hex(0x101114),legs=Hex(0x121316),shoes=Hex(0x0C0C0E),accent=Hex(0x2A2224),eyes=Hex(0x2A2A2A)};
+    public static Transform StrangerHand;
+    static void BuildHangar(){
+        // the dockhand, pinned by a crate beside a container on the left lane
+        {
+            var a=Spawn("dock",PDock(),"dock",new Vector3(-11.6f,.02f,-6.2f),60,Stance.Crouch,-1,false,true);
+            a.life.lookRange=6f;
+            CastProps.Place("dock_crate",Group("dock").transform,new Vector3(-11.1f,0,-6.9f),25,l=>CastProps.Suitcase(l,Hex(0x6A5A44),.9f));
+        }
+        // the stranger on the catwalk: dark coat, still, hidden until the shuttle stops
+        {
+            var a=Spawn("stranger",PStranger(),"stranger",new Vector3(-18.1f,6.06f,2.6f),110,Stance.Stand,-1,false,true);
+            a.life.gestures=false;a.life.lookRange=0;
+            var dark=new Material(Shader.Find("Universal Render Pipeline/Lit"));dark.SetColor("_BaseColor",new Color(.035f,.035f,.04f));dark.SetFloat("_Smoothness",.25f);
+            foreach(var r in a.rig.parts)r.sharedMaterial=dark;
+            StrangerHand=a.rig.handR;
+            var halo=new GameObject("Stranger halo").AddComponent<Light>();halo.transform.SetParent(Group("stranger").transform,false);
+            halo.transform.position=new Vector3(-19.6f,7.6f,2.6f);halo.type=LightType.Point;halo.color=new Color(.62f,.75f,1f);halo.intensity=5;halo.range=4.5f;
+            Group("stranger").SetActive(false);
+        }
+    }
+    static void PhaseHangar(int phase){
+        Show("stranger",phase==Stranger);
+    }
+    public static void ShowStranger(bool on){if(root)Show("stranger",on);}
+    public static void FreeDockhand(){
+        if(!actors.TryGetValue("dock",out var a))return;
+        a.life.Apply(Stance.Stand);
+        var crate=Group("dock").transform.Find("dock_crate");
+        if(crate){crate.localPosition+=new Vector3(.7f,0,-.4f);crate.localRotation=Quaternion.Euler(0,70,8);}
+    }
+    public static void BoardDockhand(){if(root)Show("dock",false);}
     public static void OpenCradle(){
         PhaseFreight(Return);
     }

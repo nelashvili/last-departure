@@ -22,6 +22,9 @@ public sealed partial class Departure {
             case Phase.Return:return "Take the cargo lift back up";
             case Phase.Lockdown:return "Clear the concourse   "+(fight!=null?fight.Alive+" left":"");
             case Phase.Gatehold:return "Hold the lounge while the civilian gate cycles   "+(fight!=null?fight.Alive+" left":"");
+            case Phase.Hangar:return fight!=null?"Fight through Hangar Three   "+fight.Alive+" left":dockFreed?"Release the clamps at the dock console":"Release the clamps at the dock console   /   optional: the pinned dockhand";
+            case Phase.Stranger:return fight!=null?"Hold until the boarders break   "+fight.Alive+" left":"Hangar Three";
+            case Phase.Ramp:return "Board the Morrow";
             default:return evacuated>0||talla==2?"Board the Morrow":"Board the Morrow   /   optional: help Talla's group";
         }
     }
@@ -37,6 +40,8 @@ public sealed partial class Departure {
             case Phase.Verdict:return id=="pod";
             case Phase.Return:return id=="lift";
             case Phase.Escape:return id=="ship"||(evacuated==0&&talla==0&&id=="family");
+            case Phase.Hangar:return hangarCleared&&(id=="console"||(!dockFreed&&id=="dock"));
+            case Phase.Ramp:return id=="ramp";
             default:return false;
         }
     }
@@ -51,7 +56,7 @@ public sealed partial class Departure {
     void Restart(){
         fight?.Abort();fight=null;
         stage=Phase.Broker;found.Clear();clues=trust=evacuated=talla=wins=0;
-        debt=3000;voucher=helped=finished=lockerTaken=false;route=outcome=record=last="";clock=noticeUntil=0;
+        debt=3000;voucher=helped=finished=lockerTaken=false;HangarReset();route=outcome=record=last="";clock=noticeUntil=0;
         Transit(0);
     }
     void Journal(){
@@ -77,6 +82,7 @@ public sealed partial class Departure {
                 if(stage>Phase.Gate){Say(sites[id].title,"Locked down. Military seals across every panel.",_=>{},"Step away");return;}
                 if(id=="gate")Customs();else Service();return;
             case "ship":if(stage==Phase.Escape)Depart();else Info("nar_ship_locked");return;
+            case "dock":case "console":case "ramp":HangarUse(id);return;
             case "beacon":Say(sites[id].title,stage>=Phase.Escape?"The freighter beyond the glass is still hanging in place, engines burning against nothing.":"Emergency traffic only. The last distress call is nineteen years old. You hear three seconds of someone singing before the buffer loops.",_=>{},"Step away");return;
             case "med":if(stage==Phase.Ryn)Medic();else Radio(stage<Phase.Hold?"ryn_k17":"ryn_v0");return;
             case "list":if(stage==Phase.Ledger)Ledger();else Info("nar_ledger");return;
@@ -248,14 +254,12 @@ public sealed partial class Departure {
     void Depart(){
         Talk(evacuated>0?"nar_depart":"nar_depart_alone",i=>{
             if(i!=0)return;
-            StartCoroutine(Launch(()=>Next(trust>=1?"ryn_end":"nar_end_alone",()=>{
-                if(evacuated==6)Next("talla_end",Finish,"End chapter");else Finish();
-            },"Continue")));
-        },"Launch the Morrow","Go back");
+            Next("nar_hangar_go",()=>{stage=Phase.Hangar;Transit(2);},"Take the tunnel to Hangar Three");
+        },"Head for the Morrow","Go back");
     }
     void Finish(){
         stage=Phase.End;finished=true;
-        string result=outcome+"\n"+debt+" CR owed    /    "+evacuated+" civilians aboard    /    Ryn "+(trust>=1?"trusts you":trust<0?"is wary":"is undecided")+"\nEntry via "+route+".    Fights won: "+wins+".";
+        string result=outcome+"\n"+debt+" CR owed    /    "+evacuated+" civilians aboard    /    Ryn "+(trust>=1?"trusts you":trust<0?"is wary":"is undecided")+"\nEntry via "+route+".    Fights won: "+wins+"."+(witness>=0?"\nHangar Three: "+Witness[witness]+(dockAboard?" The dockhand came with you.":""):"");
         if(!audit)File.WriteAllText(Path.Combine(Application.persistentDataPath,"last-departure.json"),JsonUtility.ToJson(new Ending{debt=debt,trust=trust,civilians=evacuated,route=route,outcome=outcome},true));
         Say("CHAPTER COMPLETE",result,i=>{if(i==0)Restart();else Application.Quit();},"Play another route","Quit to desktop");
     }

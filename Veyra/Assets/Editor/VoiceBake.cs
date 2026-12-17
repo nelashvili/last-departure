@@ -106,6 +106,10 @@ public static class VoiceBake {
             CompDb = -24, CompRatio = 5, NoiseDb = -46, Crackle = .15f, Squelch = true, RoomMix = .1f, RoomT60 = .6f,
             Note = "bored customs watch officer; desk intercom" },
         // Scavenger boss on a cheap, dirty radio: deep, distorted, crackly.
+        ["dock"] = new Actor { Voice = "Albert", Wpm = 178, SayRate = 150, Pitch = .96f, RateJitter = .04f, Fx = Fx.Dry,
+            Hp = 110, Lp = 7000, PeakHz = 2600, PeakDb = 1.5f, Drive = .1f, Hoarse = .18f,
+            CompDb = -18, CompRatio = 3, RoomMix = .22f, RoomT60 = 1.1f,
+            Note = "injured dock worker in Hangar Three; in person, big echoing hall" },
         ["kell"] = new Actor { Voice = "Ralph", Wpm = 180, SayRate = 150, Pitch = .93f, Fx = Fx.Comm,
             Hp = 280, Lp = 2800, Order = 4, PeakHz = 1200, PeakDb = 2.5f, LowShelfDb = 3, Drive = .5f, Hoarse = .05f,
             CompDb = -22, CompRatio = 5, NoiseDb = -34, Crackle = 1.4f, Squelch = true,

@@ -18,7 +18,7 @@ public sealed partial class Departure:MonoBehaviour {
     readonly Dictionary<string,Material> mats=new Dictionary<string,Material>();
     readonly List<Light> lights=new List<Light>();
     readonly List<float> powers=new List<float>();
-    enum Phase { Broker, Leads, Gate, Ryn, Ledger, Ambush, Pod, Hold, Verdict, Return, Lockdown, Gatehold, Escape, End }
+    enum Phase { Broker, Leads, Gate, Ryn, Ledger, Ambush, Pod, Hold, Verdict, Return, Lockdown, Gatehold, Escape, Hangar, Stranger, Ramp, End }
     Phase stage;
     int debt=3000,trust,clues,evacuated,talla,wins;
     string route="",outcome="",record="",last="";
@@ -33,6 +33,7 @@ public sealed partial class Departure:MonoBehaviour {
     Site target;
     bool modal=>answers!=null;
     bool cargo=>SceneManager.GetActiveScene().buildIndex==1;
+    bool hangar=>SceneManager.GetActiveScene().buildIndex==2;
     bool audit;
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     static void Boot(){
@@ -59,7 +60,9 @@ public sealed partial class Departure:MonoBehaviour {
         if(!eye.GetComponent<AudioListener>())eye.gameObject.AddComponent<AudioListener>();
         sites.Clear();lights.Clear();powers.Clear();mats.Clear(); target=null;
         entered=clock;inTransit=false;blackout=false;
-        if(cargo){
+        if(hangar){
+            HangarSetup();
+        } else if(cargo){
             Add("med","Ryn Vale  /  medical relay",-1.1f,-2.3f,true);
             Add("list","Cold freight ledger",1.5f,1.15f);
             Add("locker","Bay locker",-2.05f,3.35f);
@@ -80,7 +83,7 @@ public sealed partial class Departure:MonoBehaviour {
         foreach(var l in Object.FindObjectsByType<Light>(FindObjectsSortMode.None)) {
             if(l.type!=LightType.Directional){lights.Add(l);powers.Add(l.intensity);}
         }
-        if((cargo&&stage>=Phase.Ambush)||(!cargo&&stage>=Phase.Lockdown)) Alarm();
+        if((cargo&&stage>=Phase.Ambush)||(!cargo&&!hangar&&stage>=Phase.Lockdown)) Alarm();
         Pin(false);
         if(!cargo&&stage==Phase.Lockdown)StartCoroutine(Lockdown());
         staged=-1;
@@ -220,7 +223,7 @@ public sealed partial class Departure:MonoBehaviour {
         Combat.Suspended=modal||flying||inTransit||paused;
         if(!inTransit && ((int)stage!=staged || stagedCount!=evacuated)){
             staged=(int)stage;stagedCount=evacuated;
-            Cast.Stage(cargo,staged,evacuated);
+            Cast.Stage(cargo,staged,evacuated,hangar);
         }
         if(inTransit || !walk || flying)return;
         if(!modal)clock+=Time.deltaTime;

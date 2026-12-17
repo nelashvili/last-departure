@@ -13,6 +13,12 @@ public sealed class Walk : MonoBehaviour {
         Cursor.lockState = CursorLockMode.Locked;
         Application.targetFrameRate = 60;
     }
+    // Pick up any view set by a cutscene or dialogue framing while the walker was disabled.
+    void OnEnable() {
+        yaw = transform.eulerAngles.y;
+        var cam = Camera.main;
+        if (cam && cam.transform.parent == transform) pitch = Mathf.Clamp(Mathf.DeltaAngle(0, cam.transform.localEulerAngles.x), -78, 78);
+    }
     void Update() {
         if (Input.GetKeyDown(KeyCode.Escape)) return;
         if (Input.GetMouseButtonDown(0)) Cursor.lockState = CursorLockMode.Locked;

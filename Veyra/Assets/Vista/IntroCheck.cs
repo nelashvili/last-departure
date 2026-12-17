@@ -97,7 +97,7 @@ public sealed partial class Departure {
                 var n=pos+(k==0?Vector2Int.right:k==1?Vector2Int.up:k==2?Vector2Int.left:Vector2Int.down);
                 if(prev.ContainsKey(n))continue;
                 var p=Point(n);
-                if(Mathf.Abs(p.x)>15||Mathf.Abs(p.z)>14)continue;
+                if(Mathf.Abs(p.x)>(hangar?19.5f:15)||Mathf.Abs(p.z)>(hangar?36:14))continue;
                 prev[n]=pos;
                 if(!Physics.Raycast(p+V.up*.3f,V.down,.6f))continue;
                 if(Physics.CheckCapsule(p+V.up*(cc.radius+.08f),p+V.up*(cc.height-cc.radius),cc.radius+.048f))continue;
@@ -219,7 +219,7 @@ public sealed partial class Departure {
         if(anchor && id!="pod")
             AssertState(V.Distance(site.t.position,anchor.position)<.18f,"interaction detached from "+id);
         Use(id);
-        if(auditRun==0 && site.person)yield return Hear(portraitId+"_"+stage);
+        if(auditRun==0 && site.person && id!="dock")yield return Hear(portraitId+"_"+stage);
     }
     IEnumerator WalkTrial(bool freight) {
         while(inTransit)yield return null;
@@ -251,6 +251,10 @@ public sealed partial class Departure {
         string studio=Environment.GetEnvironmentVariable("DEPARTURE_PORTRAITS");
         if(Application.isBatchMode && !string.IsNullOrEmpty(studio)){
             yield return Portraits(studio);
+            Application.Quit();yield break;
+        }
+        if(int.TryParse(Environment.GetEnvironmentVariable("DEPARTURE_TOUR"),out var tour)){
+            yield return Tour(Environment.GetEnvironmentVariable("DEPARTURE_CHECK"),tour);
             Application.Quit();yield break;
         }
         if(Environment.GetEnvironmentVariable("DEPARTURE_VIEWMODEL")=="1"){
@@ -295,9 +299,21 @@ public sealed partial class Departure {
             yield return null;
             AssertState((Cast.Anchor("family")!=null)==(evacuated==0),"family boarding");
             AssertState((Cast.Anchor("mira")!=null)==(evacuated==0) && (Cast.Anchor("ref1")!=null)==(evacuated<6),"passenger count");
-            yield return Go("ship");Steps(0);while(flying)yield return null;
+            yield return Go("ship");Steps(0);Steps(0);
+            AssertState(stage==Phase.Hangar,"hangar transit");
+            yield return WaitModal();Steps(0);yield return WaitFight();
+            AssertState(hangarCleared,"hangar fight");
+            if(run==0)yield return Shot("Hangar");
+            if(run%2==0){yield return Go("dock");Steps(0,0);AssertState(dockFreed,"dockhand");}
+            yield return Go("console");Steps(run%2);
+            yield return WaitModal();Steps(0);Steps(run);if(run==0){yield return new WaitForSecondsRealtime(.4f);yield return Shot("Stranger");}Steps(0);
+            for(float w=0;fight==null&&w<5;w+=Time.unscaledDeltaTime)yield return null;
+            yield return WaitFight();Steps(0);
+            AssertState(stage==Phase.Ramp&&witness==run,"stranger");
+            yield return Go("ramp");Steps(0);while(flying)yield return null;
             Steps(0);if(evacuated==6)Steps(0);
             AssertState(finished&&stage==Phase.End&&debt==(run==2?0:2000)&&evacuated==(run==2?0:run==3?2:6),"outcome");
+            AssertState(dockAboard==(run%2==0),"dockhand aboard");
             Debug.Log("INTRO PASS "+run+" "+route+" "+outcome+" trust "+trust+" wins "+wins);
             if(run==0)yield return Shot("Ending");
             if(run!=runs-1)Steps(0);

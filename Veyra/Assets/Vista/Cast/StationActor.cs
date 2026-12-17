@@ -7,7 +7,7 @@ static class StationActor {
     static readonly Dictionary<string,string> Crowd=new Dictionary<string,string>{
         {"t1","traveler_000"},{"t2","traveler_001"},{"t3","ref1"},{"t4","ref2"},{"t5","ref5"},
         {"t6","ref6"},{"t7","ref3"},{"t8","traveler_002"},{"t9","traveler_003"},
-        {"h1","ref6"},{"h2","ref5"},{"h3","ref4"}
+        {"h1","ref6"},{"h2","ref5"},{"h3","ref4"},{"dock","ref3"},{"stranger","ref1"}
     };
     public static Rig Build(Persona p,Transform parent){
         bool extra=Crowd.TryGetValue(p.id,out string asset);
