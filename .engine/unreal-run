@@ -1,0 +1,21 @@
+#!/bin/bash
+# Headless Unreal helper for the Unreal/Departure port.
+#   .engine/unreal-run build                 compile the editor target (C++)
+#   .engine/unreal-run python <script.py>    run an editor Python script headless (e.g. level builders)
+#   .engine/unreal-run game [args]           run the game windowed from the editor binary (-game)
+# Finds the newest UE_5.* under /Users/Shared/Epic Games unless UE_ROOT is set. Log: /tmp/unreal-run.log
+set -euo pipefail
+cd "$(dirname "$0")/.."
+PROJECT="$PWD/Unreal/Departure/Departure.uproject"
+UE_ROOT="${UE_ROOT:-$(ls -d "/Users/Shared/Epic Games"/UE_5.* 2>/dev/null | sort -V | tail -1)}"
+[ -d "$UE_ROOT" ] || { echo "No Unreal Engine found (set UE_ROOT)"; exit 1; }
+EDITOR="$UE_ROOT/Engine/Binaries/Mac/UnrealEditor.app/Contents/MacOS/UnrealEditor"
+CMD="$UE_ROOT/Engine/Binaries/Mac/UnrealEditor-Cmd"
+[ -x "$CMD" ] || CMD="$EDITOR"
+LOG=/tmp/unreal-run.log
+case "${1:-}" in
+  build) "$UE_ROOT/Engine/Build/BatchFiles/Mac/Build.sh" DepartureEditor Mac Development -Project="$PROJECT" -WaitMutex 2>&1 | tee "$LOG" | tail -5 ;;
+  python) "$CMD" "$PROJECT" -run=pythonscript -script="$(cd "$(dirname "$2")" && pwd)/$(basename "$2")" -unattended -nopause -nosplash -stdout -FullStdOutLogOutput 2>&1 | tee "$LOG" | grep -E "LogPython|Error|error" | tail -40 ;;
+  game) shift; "$EDITOR" "$PROJECT" -game -windowed -ResX=1280 -ResY=720 -log "$@" 2>&1 | tee "$LOG" | tail -20 ;;
+  *) sed -n 2,6p "$0"; exit 1 ;;
+esac
