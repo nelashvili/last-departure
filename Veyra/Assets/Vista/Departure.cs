@@ -51,7 +51,7 @@ public sealed partial class Departure:MonoBehaviour {
     void Setup() {
         walk=Object.FindFirstObjectByType<Walk>();eye=Camera.main;
         walk.sensitivity=PlayerPrefs.GetFloat("ui.look",2);
-        Combat.Audit=audit;Combat.Bark=(id,p)=>Voice.PlayAt(id,p);
+        Combat.Audit=audit&&!playtest;Combat.Bark=(id,p)=>Voice.PlayAt(id,p);
         arsenal=Combat.Arm(walk.gameObject,eye);
         arsenal.Downed-=Downed;arsenal.Downed+=Downed;
         if(lockerTaken)arsenal.Give(Weapon.Scattergun);

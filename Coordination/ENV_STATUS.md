@@ -184,3 +184,29 @@ This work was done across several sessions and never logged here. The full how-t
   - Hair can still cross itself or the costume in extreme poses.
 - **Licensing:** the MakeHuman asset notice is in `Art/Actors/MakeHuman-LICENSE.txt`. The voices are still macOS personal-use only.
 - **Status:** character fidelity work is frozen. The next steps are a hand playtest, the open gameplay bugs listed under 03:05, and version control.
+
+## 2026-12-16 23:30 · PLAYTEST BOT, BLASTERS, VIEWMODEL POSE
+- **Playtest bot** (`Veyra/Assets/Vista/Playtest.cs`):
+  - Run: `DEPARTURE_CHECK=<dir> DEPARTURE_PLAYTEST=1 [DEPARTURE_WALK=1] [DEPARTURE_QUICK=1] "Last Departure - Chapter One.app/Contents/MacOS/Last Departure" [-batchmode -force-metal]`.
+  - The route script still drives the story, but fights are played for real. Enemies deal damage, and the bot aims at 260°/s after a 0.32 s reaction, fires through Arsenal's autopilot, strafes, backs off below 35 HP, and gets up after a down.
+  - Output: `<dir>/Playtest.txt` with per-fight time, damage, downs and shots, phase timings, and a lounge check.
+- **Findings (4 routes, 18 fights, all pass):**
+  - Combat is too easy. Fights last 4–26 s, the bot's health never dropped below 64, and there were no downs. Enemy damage and accuracy need tuning.
+  - Talla's group now leaves the lounge after boarding (fixed earlier).
+  - Bodies persist within a scene (up to 10).
+- **Viewmodel inspection:**
+  - Run: `DEPARTURE_CHECK=<dir> DEPARTURE_VIEWMODEL=1 ... -batchmode`.
+  - It captures eye views (hip, fire, aim, vent), 8 orbit close-ups per weapon, and a 288-frame motion strip (draw, walk, run, fire, aim, switch, holster).
+- **Fixes from inspection:**
+  - The hip poses are raised and centred, so both hands are visible (pistol `.112,-.118,.305`, scatter `.13,-.158,.27`).
+  - The scatter-blaster's support hand and forend moved from the muzzle to mid-gun (`PumpZ` .35 → .29), and the left arm now rises from below.
+  - The combat HUD block moved bottom-left, so it no longer covers the gun.
+- **Blasters (theme):**
+  - Shots are slower red energy bolts with red flashes and light.
+  - The pistol has a falling "pew" sound, and the scatter blaster a stronger energy sweep.
+  - There is no slide or pump motion per shot; the shroud and forend open only to vent heat.
+  - HUD names: BLASTER and SCATTER BLASTER. The locker line describes a "riot scatter-blaster".
+- **Still to do:**
+  - The pistol and scatter meshes still have firearm silhouettes (slide serrations, iron sights). A blaster-shaped remodel is next.
+  - Difficulty tuning.
+- **Also:** left/right arrow keys turn the player (accessibility).

@@ -5,6 +5,7 @@ public sealed class Walk : MonoBehaviour {
     CharacterController body;
     float yaw, pitch;
     public float sensitivity = 2;
+    public float turnSpeed = 120;
     Vector3 spawn;
     void Start() {
         spawn = transform.position;
@@ -23,6 +24,9 @@ public sealed class Walk : MonoBehaviour {
             yaw = pitch = 0;
         }
         yaw += Input.GetAxisRaw("Mouse X") * sensitivity;
+        // Keyboard turning (accessibility, trackpads, automated play): left/right arrows.
+        float turn = (Input.GetKey(KeyCode.RightArrow) ? 1 : 0) - (Input.GetKey(KeyCode.LeftArrow) ? 1 : 0);
+        yaw += turn * turnSpeed * Time.deltaTime;
         pitch = Mathf.Clamp(pitch - Input.GetAxisRaw("Mouse Y") * sensitivity, -78, 78);
         transform.rotation = Quaternion.Euler(0,yaw,0);
         Camera.main.transform.localRotation = Quaternion.Euler(pitch,0,0);

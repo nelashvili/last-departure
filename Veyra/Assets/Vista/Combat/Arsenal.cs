@@ -136,12 +136,12 @@ public sealed partial class Arsenal : MonoBehaviour {
 
     void Shoot(){
         int w=(int)current;var g=guns[w];
-        cooldown=g.interval;lastShot=Time.time;
+        cooldown=g.interval;lastShot=Time.time;ViewShots++;
         heat[w]+=g.heatPerShot;
         var eye=Eye.transform;
         var muzzle=models[w].TransformPoint(Viewmodel.Of(current).muzzle);
         float spread=(aiming?g.adsSpread:g.spread)+bloom+speed*(aiming?.12f:.35f);
-        Color32 bolt=new Color32(255,96,34,255);
+        Color32 bolt=new Color32(255,52,38,255); // blaster red
         bool any=false,killed=false;
         for(int p=0;p<g.pellets;p++){
             var dir=Cone(eye.forward,eye.up,eye.right,p==0&&g.pellets>1?spread*.25f:spread);
@@ -156,16 +156,17 @@ public sealed partial class Arsenal : MonoBehaviour {
                     any=true;
                     if(foe.Hurt(dmg,dir,hit.point,head))killed=true;
                 }else{
-                    Fx.I.Impact(hit.point,hit.normal,new Color32(255,120,45,255),true,g.pellets>1?.55f:1,p==0,p<2);
+                    Fx.I.Impact(hit.point,hit.normal,new Color32(255,80,50,255),true,g.pellets>1?.55f:1,p==0,p<2);
                 }
             }else end=eye.position+dir*g.range;
-            Fx.I.Tracer(muzzle,end,bolt,g.pellets>1?.03f:.05f,g.pellets>1?190:240,g.pellets>1?2.2f:4.2f);
+            // Visible energy bolts: slower and shorter than bullet tracers so each shot reads as a blaster bolt.
+            Fx.I.Tracer(muzzle,end,bolt,g.pellets>1?.045f:.065f,g.pellets>1?95:120,g.pellets>1?.9f:1.5f);
         }
         if(any){hitMark=killed?.4f:.16f;hitKill=killed;audio2D.PlayOneShot(killed?Synth.Kill:Synth.Tick,killed?.55f:.45f);}
         float fs=aiming?.6f:1;
-        Fx.I.Flash(muzzle,(g.pellets>1?.17f:.11f)*fs,.05f,new Color32(255,130,55,255),models[w]);
-        Fx.I.Flash(muzzle+eye.forward*.02f,(g.pellets>1?.09f:.055f)*fs,.04f,new Color32(255,230,200,255),models[w]);
-        Fx.I.Light(muzzle+eye.forward*.15f,new Color(1,.42f,.16f),g.pellets>1?5:3.2f,g.pellets>1?7:5,.07f);
+        Fx.I.Flash(muzzle,(g.pellets>1?.17f:.11f)*fs,.05f,new Color32(255,70,50,255),models[w]);
+        Fx.I.Flash(muzzle+eye.forward*.02f,(g.pellets>1?.09f:.055f)*fs,.04f,new Color32(255,225,215,255),models[w]);
+        Fx.I.Light(muzzle+eye.forward*.15f,new Color(1,.28f,.2f),g.pellets>1?5:3.2f,g.pellets>1?7:5,.07f);
         audio2D.pitch=UnityEngine.Random.Range(.95f,1.05f);
         audio2D.PlayOneShot(g.pellets>1?Synth.Boom:Synth.Zap,g.pellets>1?.95f:.7f);
         kickPitch+=g.kick*(aiming?.6f:1);kickYaw+=UnityEngine.Random.Range(-.35f,.35f)*g.kick*.4f;

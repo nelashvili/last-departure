@@ -77,3 +77,6 @@ Art/Labs/*/Assets/
 Art/Labs/*/Packages/
 Art/Labs/*/ProjectSettings/
 Art/Environment/UnityStaging/Assets/Environment/
+
+# --- Playtest bot output (regenerable) ---
+Art/Playtest/

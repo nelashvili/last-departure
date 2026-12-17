@@ -70,7 +70,7 @@ public sealed partial class Departure {
             GUI.color=Color.white;GUI.DrawTexture(new Rect(0,h-200,720,168),gradient);
             Txt(64,h-180,530,30,"V E Y R A     /     C H A P T E R    0 1",16,gold,true);
             Txt(61,h-153,700,74,"The Last Departure",59,pearl,true);
-            Txt(64,h-80,640,25,"WASD   Move       Mouse   Look       E   Interact       Tab   Log       Esc   Controls",16,dim);
+            Txt(64,h-80,640,25,"WASD   Move       Mouse / ←→   Look       E   Interact       Tab   Log       Esc   Controls",16,dim);
             return;
         }
         GUI.color=Color.white;GUI.DrawTexture(new Rect(0,34,633,81),gradient);

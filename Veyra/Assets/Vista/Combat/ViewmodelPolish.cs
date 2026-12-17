@@ -69,16 +69,15 @@ sealed class ViewmodelPolish : MonoBehaviour {
 
         float travel=0;
         if(w==0){
-            // slide: snaps back 16 mm, returns in ~90 ms; locks back while venting
-            float s=shotT<.018f?shotT/.018f:Mathf.Max(0,1-(shotT-.018f)/.075f);
-            travel=.0165f*Ease(Mathf.Clamp01(s));
-            travel=Mathf.Max(travel,.012f*vent);
+            // shroud over the emitter (was a slide)
+            // Blaster: no slide cycling per shot; the heat-sink shroud only opens while venting.
+            travel=.012f*vent;
             float e=shotT<.03f?shotT/.03f:Mathf.Exp(-(shotT-.03f)*16);
             rot+=new Vector3(-e*1.2f,0,shotRoll*e*2.4f)*(1-.8f*ads);
         }else{
             // pump: rack ~170 ms after the shot, with a cant and lift of the gun while racking; held open while venting
-            float u=shotT-.17f;
-            float back=u>0&&u<.42f?Ease(Mathf.Clamp01(u/.1f))*(1-Ease(Mathf.Clamp01((u-.16f)/.2f))):0;
+            // Blaster: no pump racking per shot; the forend slides open only to vent heat.
+            float back=0;
             travel=Mathf.Max(.052f*back,.04f*vent);
             rot+=new Vector3(-back*3.5f,back*-3,back*9)*(1-.75f*ads);
             pos+=new Vector3(-.006f,.004f,-.006f)*back*(1-.75f*ads);

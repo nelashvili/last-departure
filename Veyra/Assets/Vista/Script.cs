@@ -78,7 +78,7 @@ public static partial class Script {
         new Line("kell_deck", "KELL   /   OPEN CHANNEL", "Recovery team, deck seven. Pod first, witnesses second. Freelancer's yours if they want to be brave."),
         new Line("ryn_wave1", "RYN VALE", "That's Sava's recovery team. They're not here to sign anything. Stay behind the ribs and keep moving."),
         new Line("ryn_clear1", "RYN VALE", "Quiet. For now. There's a riot gun in the bay locker, the maintenance crews keep it for vermin. Take it. Then get to K-17."),
-        new Line("nar_locker", "BAY LOCKER", "A scuffed riot scattergun in a foam cradle, and a maintenance note: for vermin only. Someone has drawn a small crooked smile next to it."),
+        new Line("nar_locker", "BAY LOCKER", "A scuffed riot scatter-blaster in a foam cradle, its power cell half charged, and a maintenance note: for vermin only. Someone has drawn a small crooked smile next to it."),
         new Line("ryn_pod", "RYN VALE", "I'm patching into the pod from my side. The latch needs ninety seconds of cutting and I can't stop once I start. Hold this deck for me."),
         new Line("kell_wave2", "KELL", "Ninety seconds? I can count too, medic. Everybody in. Pull the pod off its rails if you have to."),
         new Line("ryn_hold", "RYN VALE", "Halfway there. Whatever you're doing, keep doing it."),
@@ -116,6 +116,6 @@ public static partial class Script {
         new Line("talla_end", "TALLA", "My girl's asleep against the bulkhead. She asked if the red line was a ghost. I told her ghosts don't stop freighters. I don't know what I believe anymore."),
         // ================= system =================
         new Line("nar_down", "DOWN", "Your vision tunnels. The deck is cold against your cheek. Somewhere, Ryn is shouting your name."),
-        new Line("nar_pause", "PAUSED", "WASD move. Shift run. Mouse look. Left mouse fire, right mouse aim. 1 and 2 switch weapons, Q holsters. E interacts. Tab opens the job log. R returns you to this deck's entrance."),
+        new Line("nar_pause", "PAUSED", "WASD move. Shift run. Mouse or left and right arrows look. Left mouse fire, right mouse aim. 1 and 2 switch weapons, Q holsters. E interacts. Tab opens the job log. R returns you to this deck's entrance."),
     };
 }

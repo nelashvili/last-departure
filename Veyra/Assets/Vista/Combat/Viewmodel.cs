@@ -7,8 +7,8 @@ using UnityEngine;
 static class Viewmodel {
     public struct Spec{public Vector3 hip,ads,muzzle,vent;public float yaw;}
     public static Spec Of(Weapon w)=>w==Weapon.Sidearm
-        ?new Spec{hip=new Vector3(.136f,-.143f,.315f),ads=new Vector3(0,-SidearmSight*Scale,.37f),muzzle=new Vector3(0,Bore,.236f),vent=new Vector3(0,.1f,.06f),yaw=-5}
-        :new Spec{hip=new Vector3(.165f,-.178f,.27f),ads=new Vector3(0,-ScatterSight*Scale,.285f),muzzle=new Vector3(0,.056f,.5f),vent=new Vector3(0,.11f,.08f),yaw=-4};
+        ?new Spec{hip=new Vector3(.112f,-.118f,.305f),ads=new Vector3(0,-SidearmSight*Scale,.37f),muzzle=new Vector3(0,Bore,.236f),vent=new Vector3(0,.1f,.06f),yaw=-3}
+        :new Spec{hip=new Vector3(.13f,-.158f,.27f),ads=new Vector3(0,-ScatterSight*Scale,.285f),muzzle=new Vector3(0,.056f,.5f),vent=new Vector3(0,.11f,.08f),yaw=-2.5f};
     public const float Scale=.8f;
     const float Bore=.066f,SidearmSight=.0995f,ScatterSight=.138f;
 
@@ -213,7 +213,7 @@ static class Viewmodel {
 
     // ---------- scattergun ----------
     static readonly Matrix4x4 ScatterGrip=Matrix4x4.TRS(new Vector3(0,.017f,-.012f),Quaternion.Euler(21,0,0),Vector3.one);
-    public const float PumpZ=.35f;
+    public const float PumpZ=.29f;
     static readonly Matrix4x4 PumpHand=Matrix4x4.TRS(new Vector3(0,.031f,PumpZ),Quaternion.LookRotation(Vector3.right,Vector3.back),Vector3.one);
 
     public static Mesh Scattergun(out Material[] mats)=>Kit.Cached("vm scattergun v2",f=>{
@@ -293,7 +293,7 @@ static class Viewmodel {
         foreach(float s in new[]{-1f,1f})Bar(f,Kit.VmSteel,new Vector3(s*.0245f,.036f,PumpZ-.13f),new Vector3(.003f,.006f,.13f),.0008f);
         var heel=Hand(f,PumpHand,.0235f,.0305f,.42f,-.03f,-.0186f,1.55f,null,out var hd);
         Thumb(f,new[]{new Vector3(-.028f,.0f,PumpZ-.052f),new Vector3(-.04f,.019f,PumpZ-.028f),new Vector3(-.0425f,.029f,PumpZ+.004f),new Vector3(-.0395f,.034f,PumpZ+.027f)});
-        Forearm(f,heel,new Vector3(-.21f,-.22f,.04f),hd,false);
+        Forearm(f,heel,new Vector3(-.15f,-.3f,-.06f),hd,false);
         return f;
     },out mats);
 

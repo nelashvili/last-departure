@@ -44,5 +44,6 @@ DEPARTURE_OUTPUT='../Last Departure - Chapter One.app' .engine/run-editor Observ
 
 ## Conventions
 - Missions are about people and choices, with no logic puzzles. Every spoken line is voiced. After changing `Script.cs`, rebake with `Art/Audio/bake_voices.sh`, then realign lip sync (`Art/Actors/align.py`, `speech.py`).
-- Assets are original or procedural, and there are no paid assets. Name no franchise characters or terms in game content.
+- Theme: the far future of the Star Wars setting (see `STORY.md`), with blasters, energy bolts, heat venting and salvage-era tech. Weapons are blasters, not firearms, so there are no slides, shells or bullets.
+- Assets are original or procedural, and there are no paid assets. Evoke the style but never copy film props, logos, characters, music or sounds.
 - Character fidelity work is frozen as of 2026-12-16. Prioritise gameplay, bugs and playtest findings.

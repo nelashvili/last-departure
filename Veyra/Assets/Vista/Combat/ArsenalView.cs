@@ -13,4 +13,5 @@ public sealed partial class Arsenal {
     internal float ViewSpeed=>speed;
     internal float ViewHeat(int i)=>heat[i];
     internal bool ViewVenting(int i)=>venting[i];
+    internal int ViewShots;   // shots fired, counted by Shoot() for the playtest bot
 }

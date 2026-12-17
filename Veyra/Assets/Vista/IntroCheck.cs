@@ -35,6 +35,7 @@ public sealed partial class Departure {
     }
     int auditRun;
     IEnumerator AuditFight(Encounter e){
+        if(playtest){yield return PlayFight(e);yield break;}
         float t=Time.realtimeSinceStartup;
         while(e&&Time.realtimeSinceStartup-t<(auditRun==0?2.6f:.4f))yield return null;
         if(auditRun==0&&e&&fight==e){
@@ -238,6 +239,7 @@ public sealed partial class Departure {
     }
     IEnumerator Check(){
         Application.runInBackground=true;
+        if(playtest)StartCoroutine(PhaseClock());
         if(Application.isBatchMode){
             // No monitor refresh to follow. Advance the controller and camera
             // in fixed increments, including after resuming a sleeping Mac.
@@ -249,6 +251,10 @@ public sealed partial class Departure {
         string studio=Environment.GetEnvironmentVariable("DEPARTURE_PORTRAITS");
         if(Application.isBatchMode && !string.IsNullOrEmpty(studio)){
             yield return Portraits(studio);
+            Application.Quit();yield break;
+        }
+        if(Environment.GetEnvironmentVariable("DEPARTURE_VIEWMODEL")=="1"){
+            yield return InspectViewmodel(Environment.GetEnvironmentVariable("DEPARTURE_CHECK"));
             Application.Quit();yield break;
         }
         yield return Shot("Title");

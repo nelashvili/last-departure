@@ -31,24 +31,25 @@ static class Synth {
     public static void Make(){
         if(Zap)return;
         float tau=Mathf.PI*2;
-        { // player sidearm: bright descending zap with a punchy body
+        { // player blaster pistol: falling energy chirp with a punchy body
             var d=Buf(.42f);double ph=0,ph2=0;float lp=0;
             for(int i=0;i<d.Length;i++){float t=i/(float)Rate;
-                float f=1650*Mathf.Exp(-t*22)+240;ph+=tau*f/Rate;ph2+=tau*(f*.503f)/Rate;
-                float env=Mathf.Min(1,t*1500)*Mathf.Exp(-t*11);
+                // Blaster "pew": a long falling chirp with a springy metallic ring.
+                float f=2400*Mathf.Exp(-t*13)+180+90*Mathf.Sin(tau*31*t)*Mathf.Exp(-t*8);ph+=tau*f/Rate;ph2+=tau*(f*.503f)/Rate;
+                float env=Mathf.Min(1,t*1500)*Mathf.Exp(-t*8);
                 float tone=(float)(Math.Sin(ph)+.45*Math.Sign(Math.Sin(ph2))*.5);
                 lp+=(N()-lp)*.35f;
                 float body=Mathf.Sin(tau*(95+60*Mathf.Exp(-t*30))*t)*Mathf.Exp(-t*28);
                 d[i]=tone*env*.55f+lp*Mathf.Exp(-t*55)*.8f+body*.9f;}
             Room(d,23,.35f,.5f);Zap=Clip("zap",d);
         }
-        { // scattergun: heavy thump, crack, falling energy sweep
+        { // scatter blaster: heavy thump, crack, falling energy sweep
             var d=Buf(.9f);float lp=0,lp2=0;double ph=0;
             for(int i=0;i<d.Length;i++){float t=i/(float)Rate;
                 float n=N();lp+=(n-lp)*Mathf.Lerp(.5f,.03f,Mathf.Clamp01(t*6));lp2+=(lp-lp2)*.2f;
                 float thump=Mathf.Sin(tau*(48+90*Mathf.Exp(-t*18))*t)*Mathf.Exp(-t*6);
-                float f=900*Mathf.Exp(-t*9)+110;ph+=tau*f/Rate;
-                float sweep=(float)Math.Sin(ph)*Mathf.Exp(-t*9)*.35f;
+                float f=1500*Mathf.Exp(-t*8)+120;ph+=tau*f/Rate;
+                float sweep=(float)Math.Sin(ph)*Mathf.Exp(-t*7)*.6f;
                 float crack=n*Mathf.Exp(-t*90);
                 d[i]=thump*1.1f+lp2*Mathf.Exp(-t*5)*2.2f+sweep+crack*.6f;}
             Room(d,31,.4f,.6f);Boom=Clip("boom",d);

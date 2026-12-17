@@ -9,7 +9,7 @@ public sealed partial class Arsenal {
     GUIStyle label;
     static readonly Color pearl=new Color(.95f,.96f,.93f),gold=new Color(1,.715f,.29f),dim=new Color(.66f,.77f,.8f),night=new Color(.006f,.017f,.029f,.95f);
     static readonly Color danger=new Color(1,.24f,.16f);
-    static readonly string[] names={"S I D E A R M","S C A T T E R G U N"};
+    static readonly string[] names={"B L A S T E R","S C A T T E R   B L A S T E R"};
     static readonly string[] keys={"1","2"};
 
     void Indicate(Vector3 from){hits[hitNext]=new Hit{from=from,life=1.2f};hitNext=(hitNext+1)%hits.Length;}
@@ -72,10 +72,9 @@ public sealed partial class Arsenal {
                 GUI.matrix=m;
             }
         }
-        // bottom-right status block inside the 5% safe area
-        float right=w-w*.05f,bottom=h-h*.05f;
-        float bw=210;float x=right-bw;
-        float y=bottom-62;
+        // bottom-left status block, above the controls hint, so it never covers the right-handed viewmodel
+        float bw=210;float x=w*.05f+14;float right=x+bw;
+        float y=h-80-70;
         var shade=new Color(night.r,night.g,night.b,.55f);
         Box(x-14,y-8,bw+14,70,shade);
         Box(x-14,y-8,2,70,gold);
