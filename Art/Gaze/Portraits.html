@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cast portraits · Last Departure</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0e171c;color:#eeeae1;font:15px system-ui,sans-serif}
+main{width:min(96%,1160px);margin:22px auto}header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+h1{font:32px Georgia;margin:5px 0}small,figcaption{font:12px ui-monospace,monospace;color:#efc393;letter-spacing:2px}
+a,button{font:inherit;color:#ecedeb;background:#203038;border:1px solid transparent;border-radius:5px;padding:10px 14px;cursor:pointer;text-decoration:none}
+a:hover,button:hover{border-color:#dfb28a}
+section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;overflow:hidden;border-radius:8px;margin:16px 0 12px}
+figure{margin:0;background:#2b373d;overflow:hidden;position:relative;aspect-ratio:480/500}
+figure img{display:block;width:100%;transform-origin:50% 24%;transition:transform .15s}
+figure figcaption{position:absolute;bottom:0;inset-inline:0;background:#121e24e8;padding:11px;text-align:center}
+figure:first-child figcaption{color:#bed3de}
+section.close figure{aspect-ratio:480/332}section.close figure img{transform:translateY(6%) scale(1.55)}
+nav{display:grid;grid-template-columns:repeat(17,1fr);gap:6px;margin:16px 0}nav button{padding:0;border-width:2px;background:#2b373d;overflow:hidden}
+nav button[aria-pressed=true]{border-color:#f1bd88}nav img{width:100%;display:block}
+aside{display:flex;gap:7px}span{color:#acbdc7}
+@media(min-width:900px){main{width:min(94vw,1160px,145vh)}}
+@media(max-width:800px){nav{grid-template-columns:repeat(9,1fr)}h1{font-size:25px}button,a{padding:6px 8px}span{font-size:12px}section.close figure{aspect-ratio:480/370}figcaption{font-size:10px}figure figcaption{padding:5px}}
+</style>
+<main><header><div><small>LAST DEPARTURE &nbsp; / &nbsp; CAST</small><h1></h1></div><a href="Review.html">Play comparison ↗</a></header>
+<section class="close"><figure><img alt="Previous model"><figcaption>BEFORE</figcaption></figure><figure><img alt="Updated model"><figcaption>AFTER</figcaption></figure></section>
+<footer><span></span><aside><button id="prev">←</button><button id="zoom">Full portrait</button><button id="next">→</button></aside></footer>
+<nav aria-label="Select character"></nav></main>
+<script>
+const actors={sava:'Sava',courier:'Courier',talla:'Talla',ryn:'Ryn Vale',officer:'Watch officer',ivo:'Ivo',mira:'Mira'}
+for(let i=1;i<=6;i++)actors['ref'+i]='Resident '+i
+for(let i=0;i<4;i++)actors['traveler_00'+i]='Traveler 00'+i
+const keys=Object.keys(actors),q=s=>document.querySelector(s)
+let current=0
+const buttons=keys.map((id,i)=>{
+ const b=document.createElement('button'),im=new Image()
+ im.src='After/Portraits/'+id+'.png';im.alt=actors[id];b.title=actors[id]
+ b.append(im);b.onclick=()=>select(i);q('nav').append(b);return b
+})
+function select(i){
+ current=(i+keys.length)%keys.length
+ const id=keys[current]
+ q('h1').textContent=actors[id]
+ q('span').textContent=(current+1)+' / '+keys.length+'  ·  Unity studio portraits'
+ document.querySelectorAll('figure img').forEach((im,j)=>im.src=(j?'After':'Before')+'/Portraits/'+id+'.png')
+ buttons.forEach((b,n)=>b.setAttribute('aria-pressed',String(n===current)))
+}
+q('#prev').onclick=()=>select(current-1)
+q('#next').onclick=()=>select(current+1)
+q('#zoom').onclick=()=>q('#zoom').textContent=q('section').classList.toggle('close')?'Full portrait':'Eye detail'
+document.onkeydown=e=>{if(e.key==='ArrowLeft')select(current-1);if(e.key==='ArrowRight')select(current+1)}
+select(0)
+</script></html>

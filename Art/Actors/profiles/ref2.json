@@ -1,0 +1,45 @@
+{
+  "kind": "ara-character",
+  "version": 1,
+  "params": {
+    "name": "ref2",
+    "gender": 0,
+    "ageYears": 39,
+    "hair": "rehmanpolanski_hair_bun_brown",
+    "top": "tunic",
+    "eyebrows": "eyebrow005",
+    "eyelashes": "eyelashes01",
+    "eyes": "brownlight",
+    "weight": 0.48,
+    "african": 0,
+    "asian": 0.92,
+    "caucasian": 0.08,
+    "hairTint": "#ffffff",
+    "skin": "auto",
+    "outfit": "none",
+    "jacket": "none",
+    "bottom": "cargo_pants",
+    "shoes": "combat_boots",
+    "accessories": [
+      "neck_scarf"
+    ],
+    "garmentStyles": {
+      "tunic": {
+        "color": "#763e39",
+        "color2": "#55483c"
+      },
+      "cargo_pants": {
+        "color": "#313942",
+        "color2": "#232329"
+      }
+    },
+    "detail": "medium",
+    "rig": "game",
+    "restPose": "T",
+    "faceShapes": true,
+    "speechShapes": true,
+    "teeth": "teeth_base",
+    "tongue": true,
+    "faceBones": true
+  }
+}

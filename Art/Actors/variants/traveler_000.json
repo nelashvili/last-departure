@@ -1,0 +1,59 @@
+{
+  "profile": {
+    "kind": "ara-character",
+    "version": 1,
+    "params": {
+      "name": "traveler_000",
+      "gender": 1,
+      "ageYears": 35,
+      "hair": "short02",
+      "top": "techwear_jacket",
+      "eyebrows": "eyebrow001",
+      "eyelashes": "none",
+      "eyes": "brownlight",
+      "weight": 0.575,
+      "african": 0.95,
+      "asian": 0,
+      "caucasian": 0.05,
+      "hairTint": "#342224",
+      "skin": "auto",
+      "outfit": "none",
+      "jacket": "none",
+      "bottom": "cargo_pants",
+      "shoes": "combat_boots",
+      "accessories": [
+        "earpiece"
+      ],
+      "garmentStyles": {
+        "techwear_jacket": {
+          "color": "#334550",
+          "color2": "#55483c"
+        },
+        "cargo_pants": {
+          "color": "#313942",
+          "color2": "#232329"
+        }
+      },
+      "detail": "medium",
+      "rig": "game",
+      "restPose": "T",
+      "faceShapes": true,
+      "speechShapes": true,
+      "teeth": "teeth_base",
+      "tongue": true,
+      "faceBones": true,
+      "muscle": 0.711
+    }
+  },
+  "look": {
+    "base": "ref3",
+    "coat": 4,
+    "tint": [
+      1.104,
+      0.986,
+      1.233
+    ],
+    "seed": 49423255
+  },
+  "seed": 218
+}

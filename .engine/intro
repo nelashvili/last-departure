@@ -1,0 +1,6 @@
+#!/bin/bash
+set -e
+.engine/run-editor "${1:-Observatory.IntroBuild}"
+open -n --env "VEYRA_PREVIEW=$PWD/Screenshots/Vista/Opening.png" "$PWD/Last Departure.app" --args -logFile /tmp/vista.log -screen-width 1440 -screen-height 810
+sleep 4
+open "$PWD/Last Departure.app"

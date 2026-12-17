@@ -1,0 +1,8 @@
+#!/bin/bash
+set -e
+.engine/run-editor "${1:-Observatory.IntroBuild}"
+open -n --env "DEPARTURE_CHECK=$PWD/Screenshots/Vista" "$PWD/Last Departure.app" --args -logFile /tmp/intro-check.log -screen-width 1440 -screen-height 810
+sleep 4
+open "$PWD/Last Departure.app"
+for i in {1..45}; do grep -Eq 'INTRO CHECK COMPLETE|INTRO FAILED|Exception' /tmp/intro-check.log && break; sleep 1; done
+grep -Ei 'INTRO|exception|error|VISTA FPS' /tmp/intro-check.log | tail -20

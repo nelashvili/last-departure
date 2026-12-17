@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Last Departure · Character study</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080f17;color:#e9edf3;font:15px/1.5 system-ui,sans-serif;color-scheme:dark}
+main{max-width:1760px;margin:auto;padding:32px 4vw}header,.controls,footer{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+header{border-top:1px solid #5e7482;padding-top:16px}h1{margin:2px 0;font-weight:500;letter-spacing:-.04em;font-size:clamp(24px,3vw,42px)}
+small,figcaption{font-size:11px;text-transform:uppercase;letter-spacing:.19em;color:#a4b7c6}
+.gold,figure:last-of-type figcaption{color:#f6bc6b}
+button{border:none;background:#101e2b;padding:12px 18px;color:#bfd1dd;cursor:pointer;font:inherit}
+button:hover{background:#1a3448}button[aria-pressed=true]{color:#ffc376;background:#1b2b35;box-shadow:inset 0 -2px #e8a452}
+nav{display:flex;gap:3px;flex-wrap:wrap;margin:24px 0 20px}nav button{flex:auto}
+#shots{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+#shots.single{display:block;max-width:1200px;margin:auto}
+#shots.single figure:first-child{display:none}
+figure{margin:0}figcaption{padding:8px 0}img{width:100%;aspect-ratio:16/9;display:block}
+footer{border-top:1px solid #233442;margin-top:20px;padding:16px 0}
+strong{font-size:21px;font-weight:500;margin-right:14px}audio{height:38px;max-width:100%}p{color:#859ba9;font-size:13px}
+@media(max-width:900px){main{padding:20px 3vw}#shots{grid-template-columns:1fr}nav button,button{padding:10px;font-size:13px}header{gap:10px}}
+</style>
+<main>
+<header>
+<div><small class="gold">Veyra Station &nbsp; / &nbsp; Chapter 01</small><h1>The Last Departure</h1></div>
+<div class="controls"><div><button id="both" aria-pressed="true">Compare</button><button id="only" aria-pressed="false">New build</button></div></div>
+</header>
+<nav aria-label="Characters"></nav>
+<div id="shots">
+<figure><figcaption>Earlier build</figcaption><a><img alt="Earlier conversation"></a></figure>
+<figure><figcaption>New build &nbsp; / &nbsp; Rigged characters</figcaption><a><img alt="Current conversation"></a></figure>
+</div>
+<footer>
+<div><strong id="speaker" aria-live="polite"></strong><small id="role"></small></div>
+<audio controls preload="metadata" aria-label="In-game dialogue"></audio>
+</footer>
+<p>Both frames come from the Mac game at 1440 × 810. Use the arrow keys to change speakers or click a frame to see it at full resolution. The audio uses macOS voices for private playback.</p>
+</main>
+<script>
+const cast=[
+ ['Talla','Pilot','talla_Leads','talla_open'],
+ ['Ivo','Salvage dealer','ivo_Leads','ivo_open'],
+ ['Officer','Freight checkpoint','officer_Gate','officer_open'],
+ ['Sava','Broker hologram','sava_Broker','sava_open'],
+ ['Ryn Vale','Medical relay','ryn_Ryn','ryn_first'],
+ ['Courier','Berth K-17','Courier','courier_plea'],
+ ['Talla · return','Civilian evacuation','talla_Escape','talla_helped']
+];
+const el=s=>document.querySelector(s),audio=el('audio'),tabs=el('nav');
+let index=0;
+function select(i){
+ index=(i+cast.length)%cast.length;
+ const [name,role,frame,line]=cast[index];
+ audio.pause(); audio.src='../../Veyra/Assets/Resources/Voice/'+line+'.wav';
+ el('#speaker').textContent=name; el('#role').textContent=role;
+ document.querySelectorAll('img').forEach((img,j)=>{
+   img.src=img.parentElement.href=(j?'':'../CastPlaythrough/')+frame+'.png';
+   img.alt=(j?'Current':'Earlier')+' in-game capture of '+name;
+ });
+ [...tabs.children].forEach((t,n)=>t.setAttribute('aria-pressed',n===index));
+}
+function single(on){
+ el('#shots').classList.toggle('single',on);
+ el('#both').setAttribute('aria-pressed',!on);el('#only').setAttribute('aria-pressed',on);
+}
+el('#both').onclick=()=>single(false);el('#only').onclick=()=>single(true);
+cast.forEach(([name],i)=>{const b=document.createElement('button');b.textContent=name;b.onclick=()=>select(i);tabs.append(b)});
+document.addEventListener('keydown',e=>{
+ if(e.target===audio)return;
+ if(['ArrowLeft','ArrowRight'].includes(e.key)){
+  select(index+(e.key==='ArrowRight'?1:-1));tabs.children[index].focus();
+ }
+});
+select(0);
+</script>
+</html>

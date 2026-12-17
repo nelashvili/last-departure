@@ -1,0 +1,19 @@
+#!/bin/bash
+# Usage: .engine/people-check [runs] [quick]. First route walks the chapter.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+export DEPARTURE_OUTPUT='../Last Departure - Chapter One.app'
+.engine/run-editor Observatory.IntroBuild
+output="$PWD/Art/ChapterOne"
+mkdir -p "$output"
+log="$output/Playthrough.log"
+: > "$log"
+open -n -g --env "DEPARTURE_WALK=1" --env "DEPARTURE_QUICK=${2:-0}" \
+    --env "DEPARTURE_CHECK=$output" --env "DEPARTURE_RUNS=${1:-4}" \
+    "$PWD/Last Departure - Chapter One.app" --args -logFile "$log" -screen-width 1440 -screen-height 810
+for i in {1..480}; do
+    if grep -Eq 'INTRO CHECK COMPLETE|INTRO FAILED|Exception:' "$log"; then break; fi
+    sleep 1
+done
+grep -E 'VISTA FPS|DIALOGUE FPS|WALKED|INTRO|Exception:' "$log" || true
+grep -q 'INTRO CHECK COMPLETE' "$log"

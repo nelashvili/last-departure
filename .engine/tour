@@ -1,0 +1,14 @@
+#!/bin/bash
+set -e
+frames=$(mktemp -d /tmp/veyra-frames.XXXXXXXX)
+open -n --env "VEYRA_TOUR=$frames" "$PWD/Airlock 07.app" --args -logFile /tmp/veyra-tour.log -screen-width 1440 -screen-height 810
+sleep 4
+open "$PWD/Airlock 07.app"
+for i in {1..100}; do test -s "$frames/0329.jpg" && break; sleep 1; done
+test -s "$frames/0329.jpg"
+cp "$frames/0000.jpg" Screenshots/Deck.jpg
+cp "$frames/0180.jpg" Screenshots/Midway.jpg
+ffmpeg -loglevel error -y -framerate 30 -i "$frames/%04d.jpg" -c:v libx264 -preset fast -crf 16 -pix_fmt yuv420p -movflags +faststart "Airlock 07.mp4"
+ffprobe -v error -show_entries stream=width,height,nb_frames,duration 'Airlock 07.mp4'
+rm "$frames"/*.jpg
+rmdir "$frames"

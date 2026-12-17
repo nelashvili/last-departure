@@ -1,0 +1,47 @@
+{
+  "kind": "ara-character",
+  "version": 1,
+  "params": {
+    "name": "ref4",
+    "gender": 0,
+    "ageYears": 25,
+    "hair": "braid01",
+    "top": "uniform_shirt_long",
+    "eyebrows": "eyebrow005",
+    "eyelashes": "eyelashes01",
+    "eyes": "grey",
+    "weight": 0.48,
+    "african": 0,
+    "asian": 0,
+    "caucasian": 1,
+    "hairTint": "#845238",
+    "skin": "auto",
+    "outfit": "none",
+    "jacket": "none",
+    "bottom": "cargo_pants",
+    "shoes": "combat_boots",
+    "accessories": [
+      "watch",
+      "belt"
+    ],
+    "garmentStyles": {
+      "uniform_shirt_long": {
+        "color": "#465564",
+        "color2": "#55483c",
+        "pattern": "solid"
+      },
+      "cargo_pants": {
+        "color": "#313942",
+        "color2": "#232329"
+      }
+    },
+    "detail": "medium",
+    "rig": "game",
+    "restPose": "T",
+    "faceShapes": true,
+    "speechShapes": true,
+    "teeth": "teeth_base",
+    "tongue": true,
+    "faceBones": true
+  }
+}

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Last Departure · Cast</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#090f15;color:#ecf0ed;font:16px/1.5 system-ui,sans-serif;color-scheme:dark}
+main{max-width:1120px;margin:auto;padding:22px 4vw}
+header,nav,section{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+nav{margin:12px 0;gap:4px}button{color:#b6c6d2;font:inherit;padding:9px 14px;cursor:pointer;flex:auto;border:0;background:#111d27;border-bottom:2px solid transparent}
+button:hover{background:#192934}button[aria-pressed=true]{color:#ffbf69;border-color:#ffbf69}
+small{letter-spacing:.18em;color:#efb469;text-transform:uppercase;font-size:12px}
+img{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#000}
+h1{font-weight:500;font-size:clamp(22px,3vw,34px);letter-spacing:-.03em;margin:0}
+h2{font-size:18px;margin:0;font-weight:550}section{padding:14px 0;border-bottom:1px solid #26313b}
+p{color:#8ea3b3;font-size:13px;margin:8px 0}
+audio{max-width:100%;height:36px}
+</style>
+<main>
+<header><h1>Last Departure</h1><small>01 &nbsp; / &nbsp; Veyra Station</small></header>
+<nav aria-label="Speaker"></nav>
+<a id="full" href="sava_Broker.png"><img id="still" src="sava_Broker.png" alt="Sava in the station lounge"></a>
+<section><div><small>Dialogue</small><h2 id="role" aria-live="polite"></h2></div><audio controls id="line" preload="metadata" aria-label="Selected voice line"></audio></section>
+<section><div><small>Original score</small><h2>Last Light</h2></div><audio controls loop preload="none" aria-label="Last Light" src="../../Veyra/Assets/Resources/LastLight.wav"></audio></section>
+<section><div><small>Sound design</small><h2>Incoming call</h2></div><audio controls preload="none" aria-label="Incoming call" src="../Audio/Link.wav"></audio></section>
+<p>Captured in the Mac build. Select a speaker or use the arrow keys. Open a frame to see it at full size.</p>
+<p>Voice tracks use macOS system voices for private playback. Keep these recordings local.</p>
+</main>
+<script>
+const shots=[
+ ['Sava','Broker hologram','sava_Broker','sava_open'],
+ ['Talla','Stranded pilot','talla_Leads','talla_open'],
+ ['Ivo','Salvage dealer','ivo_Leads','ivo_open'],
+ ['Officer','Freight checkpoint','officer_Gate','officer_open'],
+ ['Ryn Vale','Medical relay','ryn_Ryn','ryn_first'],
+ ['Courier','Berth K-17','Courier','courier_plea'],
+ ['Talla · return','Civilian evacuation','talla_Escape','talla_helped']
+];
+let index=0;
+const nav=document.querySelector('nav'),line=document.getElementById('line');
+function show(i){
+ index=(i+shots.length)%shots.length;
+ const [name,role,image,voice]=shots[index];
+ line.pause();
+ line.src='../../Veyra/Assets/Resources/Voice/'+voice+'.wav';
+ document.getElementById('role').textContent=name+'  /  '+role;
+ document.getElementById('still').src=document.getElementById('full').href=image+'.png';
+ document.getElementById('still').alt=name+' in conversation, '+role;
+ [...nav.children].forEach((el,n)=>el.setAttribute('aria-pressed',n===index));
+}
+shots.forEach(([name],i)=>{
+ const b=document.createElement('button');b.textContent=name;b.onclick=()=>show(i);nav.append(b);
+});
+document.addEventListener('keydown',e=>{
+ if(e.target.tagName==='AUDIO')return;
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+   show(index+(e.key==='ArrowRight'?1:-1));nav.children[index].focus();
+ }
+});
+show(0);
+</script>
+</html>

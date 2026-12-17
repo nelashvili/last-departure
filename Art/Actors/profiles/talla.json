@@ -1,0 +1,53 @@
+{
+  "kind": "ara-character",
+  "version": 1,
+  "params": {
+    "name": "talla",
+    "gender": 0,
+    "ageYears": 36,
+    "hair": "ponytail01",
+    "top": "uniform_shirt",
+    "eyebrows": "eyebrow005",
+    "eyelashes": "eyelashes01",
+    "eyes": "brownlight",
+    "weight": 0.48,
+    "african": 0.1,
+    "asian": 0.19,
+    "caucasian": 0.71,
+    "hairTint": "#765341",
+    "skin": "auto",
+    "outfit": "none",
+    "jacket": "racing_jacket_long",
+    "bottom": "cargo_pants",
+    "shoes": "combat_boots",
+    "accessories": [
+      "utility_belt",
+      "earpiece",
+      "watch"
+    ],
+    "garmentStyles": {
+      "racing_jacket_long": {
+        "color": "#b4562a",
+        "color2": "#55483c"
+      },
+      "cargo_pants": {
+        "color": "#313942",
+        "color2": "#232329"
+      },
+      "uniform_shirt": {
+        "color": "#343536",
+        "pattern": "solid"
+      }
+    },
+    "detail": "high",
+    "rig": "game",
+    "restPose": "T",
+    "faceShapes": true,
+    "speechShapes": true,
+    "teeth": "teeth_base",
+    "tongue": true,
+    "faceBones": true,
+    "skinTint": "#edc4a1",
+    "makeup": 0.07
+  }
+}

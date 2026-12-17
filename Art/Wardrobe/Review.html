@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Last Departure · Ivo and Talla</title>
+<style>
+:root{color-scheme:dark;--gold:#edb777;--quiet:#a3b1b8}*{box-sizing:border-box}body{margin:0;background:#10161a;color:#eef2f4;font:16px/1.55 system-ui,sans-serif}main{max-width:1096px;padding:25px 38px 34px;margin:auto}header,section,nav{display:flex;gap:14px}header{justify-content:space-between;padding:0 0 18px}small,figcaption{font:600 12px/1.55 ui-monospace,monospace;text-transform:uppercase;letter-spacing:1.8px;color:var(--gold)}figure{margin:0;flex:1;min-width:0}figure a{display:block;overflow:hidden;aspect-ratio:1.19;background:#202936}img{display:block;width:164%;margin-left:-32%;object-fit:cover}a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}figcaption{margin:9px 0 16px;color:var(--quiet)}figure+figure figcaption{color:var(--gold)}nav{flex-wrap:wrap;gap:28px;padding:15px 0;border-top:1px solid #425059}a{color:#cbd5d9;text-underline-offset:4px}nav a{font-size:14px}a:hover{color:white}video{display:block;width:100%;background:black}h2{font-weight:500;margin:23px 0 10px;font-size:23px}p{font-size:14px;color:var(--quiet)}@media(max-width:630px){main{padding:15px}header,section{display:block}small{display:block}nav{gap:15px}}
+</style>
+<main>
+<header><small>Last Departure &nbsp; / &nbsp; Veyra Station</small><small>Unity &nbsp; · &nbsp; Character review</small></header>
+<section>
+<figure><a href="Ivo.png"><img src="Ivo.png" alt="Ivo in his previous vest"></a><figcaption>Ivo &nbsp; / &nbsp; Previous</figcaption></figure>
+<figure><a href="Dealer.png"><img src="Dealer.png" alt="Ivo in a fitted mechanic's vest"></a><figcaption>Ivo &nbsp; / &nbsp; Salvage dealer</figcaption></figure>
+</section>
+<section>
+<figure><a href="Talla.png"><img src="Talla.png" alt="Talla in her previous jacket"></a><figcaption>Talla &nbsp; / &nbsp; Previous</figcaption></figure>
+<figure><a href="Pilot.png"><img src="Pilot.png" alt="Talla in a flight jacket and headset"></a><figcaption>Talla &nbsp; / &nbsp; Tug pilot</figcaption></figure>
+</section>
+<nav><a href="#dialogue">Play dialogue</a><a href="../../Veyra/Assets/Vista/Cast/Surfaces/Workwear.png">Workwear texture</a><a href="IvoAngle.png">Ivo at an angle</a><a href="TallaAngle.png">Talla at an angle</a><a href="../FaceReview/Compare.html">Face study</a><a href="Generation.md">Texture prompt</a></nav>
+<h2 id="dialogue">At the station</h2>
+<video controls playsinline poster="Dealer.png" preload="metadata" src="Dialogue.mp4"></video>
+<script>
+const player=document.querySelector("video");
+player.addEventListener("loadedmetadata",()=>{
+if(player.textTracks.length)return;
+const dialogue=player.addTextTrack("captions","English","en");
+dialogue.mode="hidden";
+for (const [start,end,line] of [
+ [0,2.2,"Ivo: Piece of an old order's compass."],
+ [2.355,5.17,"Still points home, wherever you are."],
+ [5.25,7.05,"Don't ask me which order."],
+ [7.1,10,"Talla: The station sold us two seats"],
+ [10,13.45,"and then counted my little girl as cargo."],
+ [13.55,14.94,"She's eight."]])dialogue.addCue(new VTTCue(start,end,line));
+});
+</script>
+<p>Unity camera captures from the Mac build. The preview pairs offscreen frames with the original dialogue recordings. The interface and background audio are omitted.</p>
+</main>
+</html>

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Last Departure · Casting room</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#11191e;color:#eae8df;font:15px system-ui,sans-serif}main{width:min(94%,1440px);margin:34px auto}
+header,nav,footer{display:flex;align-items:center;gap:18px;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #344147;padding-bottom:22px}
+small{font:11px ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:#e1b27d}h1{font:42px Georgia,serif;letter-spacing:-1px;margin:5px 0 0}
+a,button{color:inherit;text-decoration:none;cursor:pointer;background:none;font:inherit;padding:0;border:0}a:hover,button:hover{color:white}header a{background:#e7b588;color:#191c1e;padding:12px 20px;border-radius:4px;font-weight:550}header a:hover{background:#ffcca1;color:#111}
+nav{margin:20px 0;color:#a0b1b9}nav button{padding:5px 0;border-bottom:2px solid transparent}nav button.active{color:#ffca92;border-color:currentColor}
+aside{margin-left:auto;font-size:13px;color:#9caeb7}#cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(214px,100%),1fr));gap:22px 14px}
+#cards button{text-align:left;overflow:hidden;border-radius:6px;background:#202c32;transition:transform .18s}#cards button:hover{transform:translateY(-3px)}img{width:100%;display:block}
+footer{padding:13px 12px;justify-content:space-between;gap:6px}footer small{font-size:10px;letter-spacing:.04em}
+dialog{background:#182328;color:inherit;max-width:min(1050px,96vw);max-height:96vh;border:1px solid #415158;border-radius:6px;padding:0}dialog::backdrop{background:#000b}
+[hidden]{display:none!important}dialog video{display:block;width:min(1000px,93vw);max-height:72vh;background:#111}dialog img{width:auto;max-width:100%;max-height:80vh;margin:auto}dialog nav{padding:12px 20px;margin:0}dialog strong{margin-right:auto;color:#fff}#close{font-size:22px}
+</style>
+<main>
+<header><div><small>Last Departure &nbsp; / &nbsp; Chapter One</small><h1>Casting room</h1></div><a href="Dialogue.mp4">▶ &nbsp; Play dialogue</a></header>
+<nav id="filters"><aside>Unity · Studio lighting · Holograms off</aside></nav>
+<section id="cards"></section>
+</main>
+<dialog><nav><strong></strong><button id="portrait">Portrait</button><button id="past">Before</button><button id="now">In game</button><button id="line">Play line</button><button id="close" aria-label="Close">×</button></nav><img alt=""><video hidden playsinline preload="none" controls src="Dialogue.mp4"></video></dialog>
+<script>
+const profiles=[{"id": "sava", "name": "Sava", "group": "Principals", "tag": "Broker", "shot": "sava_Broker"}, {"id": "officer", "name": "Watch officer", "group": "Principals", "tag": "Customs", "shot": "officer_Gate"}, {"id": "ryn", "name": "Ryn Vale", "group": "Principals", "tag": "Medical", "shot": "ryn_Ryn"}, {"id": "courier", "name": "Courier", "group": "Principals", "tag": "K-17", "shot": "Courier"}, {"id": "ivo", "name": "Ivo", "group": "Principals", "tag": "Dealer", "shot": "ivo_Leads"}, {"id": "talla", "name": "Talla", "group": "Principals", "tag": "Pilot", "shot": "talla_Leads"}, {"id": "mira", "name": "Mira", "group": "Principals", "tag": "Passenger", "shot": null}, {"id": "ref1", "name": "Resident 1", "group": "Residents", "tag": "ref1", "shot": null}, {"id": "ref2", "name": "Resident 2", "group": "Residents", "tag": "ref2", "shot": null}, {"id": "ref3", "name": "Resident 3", "group": "Residents", "tag": "ref3", "shot": null}, {"id": "ref4", "name": "Resident 4", "group": "Residents", "tag": "ref4", "shot": null}, {"id": "ref5", "name": "Resident 5", "group": "Residents", "tag": "ref5", "shot": null}, {"id": "ref6", "name": "Resident 6", "group": "Residents", "tag": "ref6", "shot": null}, {"id": "traveler_000", "name": "Traveler 000", "group": "Generated", "tag": "Seed 218", "shot": null}, {"id": "traveler_001", "name": "Traveler 001", "group": "Generated", "tag": "Seed 218", "shot": null}, {"id": "traveler_002", "name": "Traveler 002", "group": "Generated", "tag": "Seed 218", "shot": null}, {"id": "traveler_003", "name": "Traveler 003", "group": "Generated", "tag": "Seed 218", "shot": null}], q=s=>document.querySelector(s), modal=q('dialog')
+const footage=q('video'), still=q('dialog img')
+// Cut points in the 30 fps capture, in frames.
+const cuts={ivo:[0,212],talla:[212,449],sava:[449,513],officer:[513,578],ryn:[578,703],courier:[703,765]}
+let stopAt=Infinity
+function monitor(){
+ if(footage.paused)return
+ if(footage.currentTime>=stopAt-.015){footage.pause();return}
+ requestAnimationFrame(monitor)
+}
+footage.onplay=monitor
+modal.onclose=()=>footage.pause()
+function inspect(p){
+ const show=(mode,path)=>{
+   footage.pause()
+   modal.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.id===mode))
+   footage.hidden=mode!=='line';still.hidden=!footage.hidden
+   if(path)still.src=path
+ }
+ q('dialog strong').textContent=p.name
+ q('#past').hidden=q('#now').hidden=q('#line').hidden=!p.shot
+ q('#line').onclick=()=>{
+   show('line')
+   const [from,to]=cuts[p.id]
+   stopAt=to/30;footage.currentTime=from/30
+   footage.play().catch(()=>{footage.controls=true})
+ }
+ q('#past').onclick=()=>show('past','Before/'+p.shot+'.png')
+ q('#now').onclick=()=>show('now','Walk/'+p.shot+'.png')
+ q('#portrait').onclick=()=>show('portrait','Portraits/'+p.id+'.png')
+ q('#close').onclick=()=>modal.close()
+ q('#portrait').click();modal.showModal()
+}
+for(const group of ['All','Principals','Residents','Generated']){
+ const list=profiles.filter(p=>group==='All'||p.group===group)
+ if(!list.length)continue
+ let tab=document.createElement('button');tab.textContent=group+'  '+list.length
+ q('#filters').insertBefore(tab,q('aside'))
+ tab.onclick=()=>{
+ document.querySelectorAll('#filters button').forEach(b=>b.classList.toggle('active',b===tab))
+ q('#cards').replaceChildren()
+ for(const p of list){
+  let card=document.createElement('button')
+  card.innerHTML='<img loading="lazy" src="Portraits/'+p.id+'.png" alt=""><footer>'+p.name+'<small>'+p.tag+'</small></footer>'
+  card.onclick=()=>inspect(p);q('#cards').append(card)
+ }}
+}
+q('#filters button').click()
+</script></html>

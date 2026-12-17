@@ -1,0 +1,15 @@
+#!/bin/bash
+set -e
+.engine/run-editor Look.Build
+for size in 1440x900 1280x720; do
+    folder="$PWD/Screenshots"
+    if [[ "$size" == "1440x900" ]]; then folder="$folder/1440"; fi
+    log="/tmp/veyra-ui-$size.log"
+    : > "$log"
+    open -n --env "VEYRA_UI_CHECK=$folder" "$PWD/Airlock 07.app" --args -logFile "$log" -screen-width "${size%x*}" -screen-height "${size#*x}"
+    sleep 3
+    open "$PWD/Airlock 07.app"
+    for i in {1..30}; do grep -q 'UI CHECK COMPLETE' "$log" && break; sleep 1; done
+    grep 'UI CHECK COMPLETE' "$log"
+    sleep 1
+done

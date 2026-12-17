@@ -1,0 +1,51 @@
+{
+  "kind": "ara-character",
+  "version": 1,
+  "params": {
+    "name": "sava",
+    "gender": 0,
+    "ageYears": 62,
+    "hair": "toigo_inverted_bob",
+    "top": "silk_blouse",
+    "eyebrows": "eyebrow005",
+    "eyelashes": "eyelashes01",
+    "eyes": "grey",
+    "weight": 0.48,
+    "african": 0,
+    "asian": 0,
+    "caucasian": 1,
+    "hairTint": "#ffffff",
+    "skin": "auto",
+    "outfit": "none",
+    "jacket": "overcoat",
+    "bottom": "cargo_pants",
+    "shoes": "combat_boots",
+    "accessories": [
+      "fine_pendant"
+    ],
+    "garmentStyles": {
+      "overcoat": {
+        "color": "#262832",
+        "color2": "#55483c"
+      },
+      "cargo_pants": {
+        "color": "#313942",
+        "color2": "#232329"
+      },
+      "silk_blouse": {
+        "color": "#343536"
+      }
+    },
+    "detail": "high",
+    "rig": "game",
+    "restPose": "T",
+    "faceShapes": true,
+    "speechShapes": true,
+    "teeth": "teeth_base",
+    "tongue": true,
+    "faceBones": true,
+    "earrings": "pearl_drops",
+    "earringMetal": "gold",
+    "makeup": 0.47
+  }
+}

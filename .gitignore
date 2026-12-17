@@ -1,0 +1,79 @@
+# --- Local toolchain (Unity editor, Godot, Python venvs, model cache) ---
+# Keep only the small helper scripts that the docs call.
+.engine/*
+!.engine/run-editor
+!.engine/people-check
+!.engine/cast-check
+!.engine/intro
+!.engine/intro-check
+!.engine/look-build
+!.engine/ui-build
+!.engine/tour
+!.engine/balance
+!.engine/base-pipeline
+!.engine/base-renderer
+.godot/
+
+# --- Builds ---
+*.app/
+*_BurstDebugInformation_DoNotShip/
+Build/
+Builds/
+
+# --- Unity generated (main project and the staging/lab projects) ---
+**/Library/
+**/Temp/
+**/Logs/
+**/obj/
+**/UserSettings/
+*.log
+
+# --- Licence-restricted: macOS system voices are personal-use only ---
+# See Art/Audio/VOICE_CAST.md. Rebake locally with Art/Audio/bake_voices.sh.
+Veyra/Assets/Resources/Voice/*.wav
+Veyra/Assets/Resources/Voice/*.wav.meta
+Art/Audio/Clips/
+
+# --- Generated character bakes (some exceed GitHub's 100 MB limit) ---
+# Rebuild with Art/Actors/rebuild.sh (see Art/Actors/README.md).
+Veyra/Assets/Vista/Cast/Resources/People/*.asset
+Veyra/Assets/Vista/Cast/Resources/People/*.asset.meta
+
+# --- Review captures, videos and frame dumps (regenerable, large) ---
+Art/**/*.mp4
+Art/**/*.gif
+Art/**/*.jpg
+Art/**/Frames/
+Art/**/Captures/
+Art/**/Captures_*/
+Art/**/Walk/
+Art/**/Portraits/
+Art/**/Before/
+Art/**/After/
+Art/**/Metal/
+Art/Hair/*.png
+Art/Gaze/*.png
+Art/Performance/*.png
+Art/Ensemble/*.png
+Art/Wardrobe/*.png
+Art/FaceReview/*.png
+Art/BeardReview/*.png
+Art/ChapterOne/*.png
+Art/CastPlaythrough/*.png
+Art/Backups/
+Screenshots/
+/*.mp4
+
+# --- Misc ---
+__pycache__/
+*.pyc
+node_modules/
+.DS_Store
+*.blend1
+
+# --- Downloaded tools and duplicated sandbox projects ---
+Art/Audio/.tools/
+Art/Labs/*/Assets/
+Art/Labs/*/Packages/
+Art/Labs/*/ProjectSettings/
+Art/Environment/UnityStaging/Assets/Environment/

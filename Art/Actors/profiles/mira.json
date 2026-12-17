@@ -1,0 +1,43 @@
+{
+  "kind": "ara-character",
+  "version": 1,
+  "params": {
+    "name": "mira",
+    "gender": 0,
+    "ageYears": 12,
+    "hair": "ponytail01",
+    "top": "oversized_tee",
+    "eyebrows": "eyebrow005",
+    "eyelashes": "eyelashes01",
+    "eyes": "brownlight",
+    "weight": 0.48,
+    "african": 0.11,
+    "asian": 0.2,
+    "caucasian": 0.69,
+    "hairTint": "#634437",
+    "skin": "auto",
+    "outfit": "none",
+    "jacket": "none",
+    "bottom": "baggy_jeans",
+    "shoes": "combat_boots",
+    "accessories": [],
+    "garmentStyles": {
+      "oversized_tee": {
+        "color": "#cda652",
+        "color2": "#55483c"
+      },
+      "baggy_jeans": {
+        "color": "#313942",
+        "color2": "#232329"
+      }
+    },
+    "detail": "high",
+    "rig": "game",
+    "restPose": "T",
+    "faceShapes": true,
+    "speechShapes": true,
+    "teeth": "teeth_base",
+    "tongue": true,
+    "faceBones": true
+  }
+}

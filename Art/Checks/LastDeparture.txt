@@ -1,0 +1,8 @@
+VISTA FPS 59.9813751682012
+Walk test: (0.00, 0.05, -4.40) to (-8.20, 0.07, -4.35)
+Walk test: (0.55, 0.05, -4.80) to (0.00, 0.07, 10.89)
+INTRO PASS 0 Customs clearance Courier rescued. Archive in Ryn's custody. 5
+INTRO PASS 1 Maintenance bypass Archive taken. Courier left in medical care. 2
+INTRO PASS 2 Customs clearance Courier surrendered. Sava took the archive. -1
+INTRO PASS 3 Maintenance bypass Archive erased. Courier evacuated anonymously. 4
+INTRO CHECK COMPLETE
