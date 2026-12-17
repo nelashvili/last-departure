@@ -41,3 +41,13 @@ The songs are private in the Suno library (not published).
 7. **Departure (End Credits)**, target 3:00: `instrumental, no vocals, soaring but bittersweet, synth arpeggios under warm strings, gentle percussion, a melancholic main theme resolved, end credits, 90 bpm`
 
 The target length was set with Suno's Duration control (Custom). Suno treats it as a guide, so the actual lengths above differ a little. No prompt names a film, franchise or composer.
+
+## Chosen versions (2026-12-16)
+Picked by measurement, not by ear (loop = spectral similarity of the first and last 6 s; swing = loudness variation, in dB):
+- Last Light (title): **01_last_light_a**. It has a natural 9 s fade-out and loops more cleanly (0.84 against 0.72).
+- Cantina Haze (loop): **02_cantina_haze_a**. Loop 0.95, the steadiest bed (swing 2.0 dB).
+- Deck Seven (loop): **03_deck_seven_a**. Loop 0.97, and longer (2:34).
+- Boarders (combat loop): **04_boarders_b**. Best loop (0.975), steadiest (1.9 dB), and longer (1:56).
+- Hangar Three (build): **05_hangar_three_a**. The two measure almost the same; a is slightly fuller.
+- The Red Line (under dialogue): **06_the_red_line_b**. Steadier (2.8 against 5.3 dB) and sparser, so it sits under narration.
+- Departure (credits): **07_departure_b**. Natural fade in and out, a wider arc, and longer (2:57).
