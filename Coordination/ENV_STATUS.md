@@ -226,3 +226,14 @@ This work was done across several sessions and never logged here. The full how-t
   - `DEPARTURE_TOUR=<scene index>` captures fixed viewpoints (`Tour2_*.png`).
   - `Walk.OnEnable` now picks up the view set by cutscenes or the bot.
 - Check: the route script covers the hangar (dockhand on runs 0 and 2, the stranger choice equals the run index). All 4 routes PASS.
+
+## 2026-12-16 · CANTINA BEATS + DIFFICULTY
+- `Vista/Cantina.cs` (all optional, follows STORY.md min 2–5):
+  - **Relic hawker** (t7, beside Ivo): fake Jedi relics, with a stall prop. Buying or exposing the fake gets you the "glass shard", and that shard warms in the hangar when the stranger appears.
+  - **Refugees from Tessaly Reach** (t5/t6 pair): war exposition; witnesses disagree about a "man on the hull". This is an alternative lead (it counts toward the 2 clues); helping them gives +trust.
+  - **Intuition moment**: after the first lead, "step back / keep walking"; a crate falls from the gantry (22 damage if ignored). Both outcomes read as luck.
+- 14 new voiced lines; new actors hawker (Shelley UK), refugee (Flo US), elder (Grandpa US).
+- `align.py`: glossary entries for tessaly/jedi's/sith, plus an even-spread fallback for short segments that won't force-align (they previously aborted the whole run).
+- Difficulty: boarders do damage 9 (was 8), spread 1.7 (was 1.9), rest 1.1–1.9 s (was 1.3–2.2); drones do damage 5 with a burst of 3; player regen is 28/s after 4.5 s (was 34/s after 4 s).
+- Check covers the omen on every run, and the hawker and refugees on odd runs. All 4 routes PASS.
+- Audio upgrade (Kokoro v1.0 voices, Kenney CC0 SFX, CC0 music) is waiting on the user's OK to download.

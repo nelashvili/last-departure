@@ -78,6 +78,7 @@ public sealed partial class Departure:MonoBehaviour {
             Add("service","Service lift",-3.4f,-11.95f);
             Add("ship","Morrow  /  boarding",11.94f,-1.16f);
             Add("beacon","Emergency beacon",-4.48f,-1.1f);
+            CantinaSetup();
             if(stage>=Phase.Lockdown){Combat.Cover(new V(3.6f,0,-7.2f),15);Combat.Cover(new V(7.6f,0,-5.4f),-10,true);Combat.Cover(new V(-1.8f,0,-8.6f),80);}
         }
         foreach(var l in Object.FindObjectsByType<Light>(FindObjectsSortMode.None)) {

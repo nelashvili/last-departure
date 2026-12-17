@@ -12,9 +12,9 @@ public sealed class Hostile : MonoBehaviour {
     struct Stats{public float hp,speed,damage,gap,restMin,restMax,spread,moveSpread,boltSpeed,height,radius,headZone,prefer;public int burst;public Color32 bolt;public float boltWidth;}
     static Stats For(Foe f){
         switch(f){
-            case Foe.Drone:return new Stats{hp=40,speed=5.2f,damage=4,burst=2,gap=.13f,restMin=1.1f,restMax=1.9f,spread=3.2f,moveSpread=1.4f,boltSpeed=34,height=.6f,radius=.3f,prefer=7,bolt=new Color32(255,40,30,255),boltWidth=.045f};
+            case Foe.Drone:return new Stats{hp=40,speed=5.2f,damage=5,burst=3,gap=.13f,restMin=1.1f,restMax=1.9f,spread=3.2f,moveSpread=1.4f,boltSpeed=34,height=.6f,radius=.3f,prefer=7,bolt=new Color32(255,40,30,255),boltWidth=.045f};
             case Foe.Heavy:return new Stats{hp=420,speed=1.55f,damage=6,burst=8,gap=.11f,restMin=1.8f,restMax=2.6f,spread=3.4f,moveSpread=1.1f,boltSpeed=36,height=2.12f,radius=.48f,headZone=.36f,prefer=7,bolt=new Color32(255,60,30,255),boltWidth=.075f};
-            case Foe.Boarder:return new Stats{hp=120,speed=3.6f,damage=8,burst=4,gap=.13f,restMin=1.3f,restMax=2.2f,spread=1.9f,moveSpread=1.05f,boltSpeed=42,height=1.86f,radius=.36f,headZone=.32f,prefer=9,bolt=new Color32(60,200,255,255),boltWidth=.055f};
+            case Foe.Boarder:return new Stats{hp=120,speed=3.6f,damage=9,burst=4,gap=.13f,restMin=1.1f,restMax=1.9f,spread=1.7f,moveSpread=1.05f,boltSpeed=42,height=1.86f,radius=.36f,headZone=.32f,prefer=9,bolt=new Color32(60,200,255,255),boltWidth=.055f};
             default:return new Stats{hp=90,speed=3.3f,damage=8,burst=3,gap=.17f,restMin=1.6f,restMax=2.7f,spread=2.5f,moveSpread=1.3f,boltSpeed=40,height=1.8f,radius=.34f,headZone=.3f,prefer=9,bolt=new Color32(255,150,40,255),boltWidth=.055f};
         }
     }

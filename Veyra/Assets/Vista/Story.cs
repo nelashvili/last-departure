@@ -32,8 +32,8 @@ public sealed partial class Departure {
         if(fight!=null)return false;
         switch(stage){
             case Phase.Broker:return id=="broker";
-            case Phase.Leads:return (id=="vendor"||id=="family"||id=="manifest")&&!found.Contains(id);
-            case Phase.Gate:return id=="gate"||id=="service";
+            case Phase.Leads:return (id=="vendor"||id=="family"||id=="manifest"||id=="refugees")&&!found.Contains(id)||(id=="hawker"&&!shard);
+            case Phase.Gate:return id=="gate"||id=="service"||(id=="hawker"&&!shard)||(id=="refugees"&&!found.Contains(id));
             case Phase.Ryn:return id=="med";
             case Phase.Ledger:return id=="list";
             case Phase.Pod:return id=="pod"||(!lockerTaken&&id=="locker");
@@ -56,7 +56,7 @@ public sealed partial class Departure {
     void Restart(){
         fight?.Abort();fight=null;
         stage=Phase.Broker;found.Clear();clues=trust=evacuated=talla=wins=0;
-        debt=3000;voucher=helped=finished=lockerTaken=false;HangarReset();route=outcome=record=last="";clock=noticeUntil=0;
+        debt=3000;voucher=helped=finished=lockerTaken=false;HangarReset();CantinaReset();route=outcome=record=last="";clock=noticeUntil=0;
         Transit(0);
     }
     void Journal(){
@@ -66,7 +66,7 @@ public sealed partial class Departure {
         Say("JOB LOG    /    "+debt+" CR OUTSTANDING",Goal()+"\n\n"+note+(last!=""?"\n"+last:""),_=>{},"Close");
     }
     void Lead(string id,string fact){
-        if(found.Add(id)){clues++;last=fact;}
+        if(found.Add(id)){clues++;last=fact;if(clues==1&&!omenDone)StartCoroutine(Omen());}
         if(clues>=2&&stage==Phase.Leads){stage=Phase.Gate;Note("Two ways down   /   Customs or the service lift");}
         else Note(fact);
     }
@@ -83,6 +83,8 @@ public sealed partial class Departure {
                 if(id=="gate")Customs();else Service();return;
             case "ship":if(stage==Phase.Escape)Depart();else Info("nar_ship_locked");return;
             case "dock":case "console":case "ramp":HangarUse(id);return;
+            case "hawker":Hawker();return;
+            case "refugees":Refugees();return;
             case "beacon":Say(sites[id].title,stage>=Phase.Escape?"The freighter beyond the glass is still hanging in place, engines burning against nothing.":"Emergency traffic only. The last distress call is nineteen years old. You hear three seconds of someone singing before the buffer loops.",_=>{},"Step away");return;
             case "med":if(stage==Phase.Ryn)Medic();else Radio(stage<Phase.Hold?"ryn_k17":"ryn_v0");return;
             case "list":if(stage==Phase.Ledger)Ledger();else Info("nar_ledger");return;

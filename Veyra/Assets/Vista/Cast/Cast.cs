@@ -26,7 +26,7 @@ public static class Cast {
     /// Head anchor of a character ("sava","ivo","talla","mira","officer","ryn","courier"), or null if not staged in this scene.
     public static Transform Anchor(string id){
         switch(id){case "broker":id="sava";break;case "vendor":id="ivo";break;case "family":id="talla";break;case "daughter":id="mira";break;
-            case "gate":case "customs":id="officer";break;case "med":id="ryn";break;case "pod":id="courier";break;}
+            case "gate":case "customs":id="officer";break;case "hawker":id="t7";break;case "refugees":id="t5";break;case "med":id="ryn";break;case "pod":id="courier";break;}
         if(id!=null&&actors.TryGetValue(id,out var a)&&a.rig!=null&&a.rig.anchor&&a.go&&a.go.activeInHierarchy)return a.rig.anchor;
         return null;
     }

@@ -9,6 +9,25 @@ out=Path(__file__).with_name('phones.json')
 lines=dict(re.findall(r'new Line\("([^"]+)",\s*"[^"]*",\s*"([^"]*)"',(assets/'Vista/Script.cs').read_text()))
 def signature(path,text):
     return hashlib.sha256(path.read_bytes()+text.encode()+Path(__file__).read_bytes()).hexdigest()
+def uniform(samples,tokens,offset):
+    # Fallback for a stubborn short segment: spread dictionary phones evenly over its voiced span.
+    d=Decoder(loglevel='FATAL',samprate=16000)
+    prons=[]
+    for t in tokens:
+        p=glossary.get(t) or d.lookup_word(t) or 'AH'
+        prons.append(p.split())
+    x=np.frombuffer(samples,'<i2').astype(float)
+    n=len(x)//320
+    e=np.sqrt(np.mean(x[:n*320].reshape(-1,320)**2,axis=1)) if n else np.zeros(1)
+    voiced=np.where(e>max(1,e.max()*.08))[0]
+    a,b=(int(voiced[0]),int(voiced[-1])+1) if len(voiced) else (0,max(1,n))
+    total=sum(len(p) for p in prons);step=max(1,(b-a)//max(1,total))
+    out=[];k=a
+    for t,p in zip(tokens,prons):
+        ph=[]
+        for q in p:ph.append([q,k+offset,step]);k+=step
+        out.append([t,ph])
+    return out
 def align(wav,words):
     data=subprocess.check_output(['ffmpeg','-v','error','-i',str(wav),'-ac','1','-ar','16000','-f','s16le','-'])
     def chunk(samples,tokens,offset):
@@ -32,7 +51,7 @@ def align(wav,words):
             except RuntimeError:pass
         # No complete path. Split at a quiet boundary near the middle of
         # the line, then force the two shorter transcripts independently.
-        if len(tokens)<3:raise ValueError((wav,tokens))
+        if len(tokens)<3:return uniform(samples,tokens,offset)
         x=np.frombuffer(samples,'<i2').astype(float)
         energy=np.mean(x[:len(x)//160*160].reshape(-1,160)**2,axis=1)
         rms=np.convolve(np.sqrt(energy),np.ones(9)/9,'same')
@@ -54,7 +73,7 @@ def align(wav,words):
     return chunk(data,words,0)
 if __name__=='__main__':
     glossary={"sava's":'S AA V AH Z',"lift's":'L IH F T S',"gate's":'G EY T S','talla':'T AE L AH',
-              "freelancer's":'F R IY L AE N S ER Z','wingmate':'W IH NG M EY T','ryn':'R IH N'}
+              "freelancer's":'F R IY L AE N S ER Z','wingmate':'W IH NG M EY T','ryn':'R IH N','tessaly':'T EH S AH L IY',"jedi's":'JH EH D AY Z','sith':'S IH TH'}
     cache=json.loads(out.read_text()) if out.exists() else {}
     result={}
     for wav in sorted((assets/'Resources/Voice').glob('*.wav')):

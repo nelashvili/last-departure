@@ -11,7 +11,7 @@ public sealed partial class Arsenal : MonoBehaviour {
     public bool Holstered{get=>holstered;set{if(holstered!=value){holstered=value;if(value)aiming=false;if(audio2D&&!value)audio2D.PlayOneShot(Synth.Draw,.5f);}}}
 
     // ---- tuning ----
-    const float RegenDelay=4,RegenRate=34;
+    const float RegenDelay=4.5f,RegenRate=28;
     struct Gun{public float damage,interval,heatPerShot,spread,adsSpread,kick,vmKick,range;public int pellets;}
     static readonly Gun[] guns={
         new Gun{damage=34,interval=.2f,heatPerShot=.085f,spread=.9f,adsSpread=.22f,kick=1.05f,vmKick=1,range=150,pellets=1},

@@ -87,6 +87,7 @@ public sealed partial class Departure {
         var blade=RedLine();
         StartCoroutine(Flicker(1.4f));
         bool done=false;
+        if(shard)Note("In your pocket, the hawker's glass shard is warm");
         Next("nar_lift",()=>{
             StartCoroutine(Turn(new V(-18.1f,7.1f,2.6f),audit?.05f:1.1f,30));
             var options=new System.Collections.Generic.List<string>{"Stay still and watch."};

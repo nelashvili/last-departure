@@ -274,7 +274,13 @@ public sealed partial class Departure {
             yield return Go("broker");if(run==0)yield return Shot("Sava");
             Steps(1,0,0,0);AssertState(debt==2000&&stage==Phase.Leads,"negotiation");
             yield return Go("family");Steps(0,0,0);
+            yield return WaitModal();Steps(run%2);yield return WaitModal();Steps(0);
+            AssertState(omenHeeded==(run%2==0),"omen");
             yield return Go("vendor");Steps(0,0,0);
+            if(run%2==1){
+                yield return Go("hawker");Steps(0,0,0);AssertState(shard,"relic");
+                yield return Go("refugees");Steps(0,0,0);AssertState(found.Contains("refugees"),"refugee lead");
+            }
             AssertState(stage==Phase.Gate,"two leads");
             yield return Go("manifest");Steps(0);
             if(run%2==0){yield return Go("gate");Steps(0,0,0);}

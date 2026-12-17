@@ -181,13 +181,13 @@ public sealed partial class Departure {
     }
     // Scene tour: DEPARTURE_CHECK=<dir> DEPARTURE_TOUR=<build index> (batch). Captures fixed viewpoints.
     IEnumerator Tour(string dir,int index){
-        Transit(index);
-        while(inTransit)yield return null;
+        if(index!=0){Transit(index);while(inTransit)yield return null;}
         for(int i=0;i<40;i++)yield return null;
         walk.enabled=false;var cc=walk.GetComponent<CharacterController>();cc.enabled=false;
         var views=index==2?new[]{(new V(0,.05f,-33),new V(0,1.5f,0)),(new V(0,.05f,-25),new V(0,3,15)),(new V(-15,.05f,-25),new V(5,2,0)),
             (new V(16,.05f,-24),new V(0,2,0)),(new V(0,.05f,-6),new V(0,3,18)),(new V(-18.6f,6.1f,-12),new V(8,1,0)),
             (new V(12,.05f,-12),new V(8,2,-4)),(new V(0,.05f,4),new V(0,1.8f,12)),(new V(17,.05f,8),new V(30,5,4))}
+            :index==0?new[]{(new V(-10.4f,.05f,-3.2f),new V(-12.6f,1.0f,-3.9f)),(new V(.6f,.05f,-2.4f),new V(2.6f,1.5f,-1.4f))}
             :new[]{(walk.transform.position,walk.transform.position+walk.transform.forward)};
         int k=0;
         foreach(var (pos,look) in views){
