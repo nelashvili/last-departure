@@ -7,7 +7,7 @@ A short first-person sci-fi chapter ("The Last Departure", chapter one) built in
 - Branch: `main`. Commit and push as needed, in small commits with clear messages. Before a commit you call a milestone, make sure the automated chapter check passes (below).
 - The commit identity is set per repo to the GitHub noreply address. Keep it that way, and never commit a personal email.
 - **Never commit** the following:
-  - macOS-voice WAVs (`Veyra/Assets/Resources/Voice/*.wav`, `Art/Audio/Clips/`). They are personal-use only, see `Art/Audio/VOICE_CAST.md`.
+  - Baked voice WAVs (`Veyra/Assets/Resources/Voice/*.wav`, `Art/Audio/Clips/`). They are now Kokoro output (Apache-2.0, so redistributable), but they stay ignored until the user decides to commit them. Never commit anything rendered with macOS `say`, which is personal-use only.
   - Baked character assets (`Veyra/Assets/Vista/Cast/Resources/People/*.asset`, up to 345 MB each).
   - Builds (`*.app`), Unity `Library/`, `.engine/` toolchains, `Art/Audio/.tools/`, or review captures and videos.
   - `.gitignore` encodes all of this. Check `git status` before `git add -A`.
@@ -43,7 +43,8 @@ DEPARTURE_OUTPUT='../Last Departure - Chapter One.app' .engine/run-editor Observ
 - Performance budget: 60 fps at 1280×720 on M1.
 
 ## Conventions
-- Missions are about people and choices, with no logic puzzles. Every spoken line is voiced. After changing `Script.cs`, rebake with `Art/Audio/bake_voices.sh`, then realign lip sync (`Art/Actors/align.py`, `speech.py`).
+- Missions are about people and choices, with no logic puzzles. Every spoken line is voiced. After changing `Script.cs`, rebake with `Art/Audio/bake_voices.sh` (Kokoro; add invented names to `Art/Audio/lexicon-extra.txt`), then realign lip sync with `.engine/sync/bin/python Art/Actors/align.py` and then `speech.py` (add new words to the glossary in `align.py`). A new actor needs an entry in `VoiceBake.Cast` with `Voice = "kokoro:<id>"`.
+- Sound effects: our synthesised layer (`Combat/Synth.cs`) plus CC0 Kenney recordings in `Resources/Sfx`, blended by `Combat/Foley.cs`. Only add CC0 or our own audio.
 - Theme: the far future of the Star Wars setting (see `STORY.md`), with blasters, energy bolts, heat venting and salvage-era tech. Weapons are blasters, not firearms, so there are no slides, shells or bullets.
 - Assets are original or procedural, and there are no paid assets. Evoke the style but never copy film props, logos, characters, music or sounds.
 - Character fidelity work is frozen as of 2026-12-16. Prioritise gameplay, bugs and playtest findings.

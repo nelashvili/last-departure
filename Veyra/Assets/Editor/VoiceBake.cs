@@ -76,73 +76,73 @@ public static class VoiceBake {
     // and time-stretches the remainder. Pitch < 1 lowers pitch and formants (older / bigger).
     public static readonly Dictionary<string, Actor> Cast = new Dictionary<string, Actor> {
         // Smooth, older, controlling broker on a private, clean, wide channel. Lowered Irish voice, unhurried, dark.
-        ["sava"] = new Actor { Voice = "Moira", Wpm = 158, SayRate = 120, Pitch = .88f, Fx = Fx.Private,
+        ["sava"] = new Actor { Voice = "kokoro:21", Wpm = 158, SayRate = 175, Pitch = 0.98f, Fx = Fx.Private,
             Hp = 120, Lp = 6200, PeakHz = 2600, PeakDb = .5f, LowShelfDb = 3.5f, HighShelfDb = -3, Drive = .04f,
             CompDb = -18, CompRatio = 3, NoiseDb = -54, Crackle = .05f, Squelch = true, RoomMix = .05f, RoomT60 = .3f,
             Note = "smooth, older, controlling broker; private encrypted channel" },
         // Jovial, rough salvage dealer. Lowered British voice, gritty saturation, chesty low end, quick.
-        ["ivo"] = new Actor { Voice = "Daniel", Wpm = 195, SayRate = 160, Pitch = .86f, Fx = Fx.Comm,
+        ["ivo"] = new Actor { Voice = "kokoro:26", Wpm = 195, SayRate = 175, Pitch = 1f, Fx = Fx.Comm,
             Hp = 200, Lp = 4300, PeakHz = 1300, PeakDb = 2, LowShelfDb = 3, Drive = .35f, Hoarse = .08f,
             CompDb = -20, CompRatio = 4, NoiseDb = -42, Crackle = .5f, Squelch = true,
             Note = "jovial, rough salvage dealer; stall relay" },
         // Tired, warm ex-tug pilot. Slow, slightly lowered, dark top end, a little breath.
-        ["talla"] = new Actor { Voice = "Karen", Wpm = 150, SayRate = 120, Pitch = .95f, Fx = Fx.Comm,
+        ["talla"] = new Actor { Voice = "kokoro:9", Wpm = 150, SayRate = 175, Pitch = 1f, Fx = Fx.Comm,
             Hp = 240, Lp = 3900, Order = 4, PeakHz = 1700, PeakDb = 1, LowShelfDb = 2, HighShelfDb = -2.5f, Drive = .1f, Hoarse = .07f,
             CompDb = -20, CompRatio = 3, NoiseDb = -40, Crackle = .6f, Squelch = true,
             Note = "tired, warm ex-tug pilot and mother; civilian handset relay" },
         // Calm, sharp field medic. Brighter, quicker, narrow medical relay with presence. Contrasts Sava (lower, darker, slower, wider).
-        ["ryn"] = new Actor { Voice = "Samantha", Wpm = 190, SayRate = 150, Pitch = 1.04f, Fx = Fx.Comm,
+        ["ryn"] = new Actor { Voice = "kokoro:3", Wpm = 190, SayRate = 175, Pitch = 1f, Fx = Fx.Comm,
             Hp = 380, Lp = 4800, Order = 4, PeakHz = 2900, PeakDb = 5, PeakQ = .9f, LowShelfDb = -2, Drive = .12f,
             CompDb = -20, CompRatio = 4, NoiseDb = -42, Crackle = .3f, Squelch = true,
             Note = "calm, sharp field medic; medical relay" },
         // Frightened and hoarse, in person in a cold pod: fast, raised, breathy, trembling, small metal room.
-        ["courier"] = new Actor { Voice = "Aman", Wpm = 204, SayRate = 150, Pitch = 1.05f, RateJitter = .05f, Fx = Fx.Dry,
+        ["courier"] = new Actor { Voice = "kokoro:18", Wpm = 204, SayRate = 175, Pitch = 1.02f, RateJitter = .05f, Fx = Fx.Dry,
             Hp = 130, Lp = 6500, PeakHz = 3200, PeakDb = 1.5f, HighShelfDb = -1, Drive = .12f, Hoarse = .28f, Tremolo = .35f,
             CompDb = -18, CompRatio = 3, RoomMix = .14f, RoomT60 = .45f,
             Note = "frightened, hoarse courier; in person inside the pod" },
         // Bored, bureaucratic customs officer on a desk intercom: slow monotone, nasal, heavily compressed.
-        ["officer"] = new Actor { Voice = "Rishi", Wpm = 160, SayRate = 130, Pitch = .94f, Prefix = "[[pmod 15]]", Fx = Fx.Comm,
+        ["officer"] = new Actor { Voice = "kokoro:13", Wpm = 160, SayRate = 175, Pitch = 1f, Fx = Fx.Comm,
             Hp = 450, Lp = 3300, Order = 4, PeakHz = 1400, PeakDb = 4, PeakQ = 1.4f, Drive = .08f,
             CompDb = -24, CompRatio = 5, NoiseDb = -46, Crackle = .15f, Squelch = true, RoomMix = .1f, RoomT60 = .6f,
             Note = "bored customs watch officer; desk intercom" },
         // Scavenger boss on a cheap, dirty radio: deep, distorted, crackly.
-        ["dock"] = new Actor { Voice = "Albert", Wpm = 178, SayRate = 150, Pitch = .96f, RateJitter = .04f, Fx = Fx.Dry,
+        ["dock"] = new Actor { Voice = "kokoro:27", Wpm = 178, SayRate = 175, Pitch = 1f, RateJitter = .04f, Fx = Fx.Dry,
             Hp = 110, Lp = 7000, PeakHz = 2600, PeakDb = 1.5f, Drive = .1f, Hoarse = .18f,
             CompDb = -18, CompRatio = 3, RoomMix = .22f, RoomT60 = 1.1f,
             Note = "injured dock worker in Hangar Three; in person, big echoing hall" },
-        ["hawker"] = new Actor { Voice = "Shelley (English (UK))", Wpm = 190, SayRate = 165, Pitch = .97f, RateJitter = .05f, Fx = Fx.Dry,
+        ["hawker"] = new Actor { Voice = "kokoro:22", Wpm = 190, SayRate = 175, Pitch = 1f, RateJitter = .05f, Fx = Fx.Dry,
             Hp = 120, Lp = 7000, PeakHz = 2400, PeakDb = 2, Drive = .08f, Hoarse = .1f, CompDb = -18, CompRatio = 3, RoomMix = .18f, RoomT60 = .8f,
             Note = "fast-talking relic hawker at a cantina stall; in person" },
-        ["refugee"] = new Actor { Voice = "Flo (English (US))", Wpm = 160, SayRate = 140, Pitch = .95f, RateJitter = .04f, Fx = Fx.Dry,
+        ["refugee"] = new Actor { Voice = "kokoro:4", Wpm = 160, SayRate = 175, Pitch = 1f, RateJitter = .04f, Fx = Fx.Dry,
             Hp = 120, Lp = 6500, Drive = .05f, Hoarse = .2f, CompDb = -18, CompRatio = 3, RoomMix = .18f, RoomT60 = .8f,
             Note = "tired refugee mother from Tessaly Reach; in person" },
-        ["elder"] = new Actor { Voice = "Grandpa (English (US))", Wpm = 150, SayRate = 135, Pitch = .95f, RateJitter = .04f, Fx = Fx.Dry,
+        ["elder"] = new Actor { Voice = "kokoro:24", Wpm = 150, SayRate = 175, Pitch = 0.98f, RateJitter = .04f, Fx = Fx.Dry,
             Hp = 100, Lp = 6000, Drive = .08f, Hoarse = .3f, Tremolo = .2f, CompDb = -18, CompRatio = 3, RoomMix = .18f, RoomT60 = .8f,
             Note = "old refugee, sceptical; in person" },
-        ["kell"] = new Actor { Voice = "Ralph", Wpm = 180, SayRate = 150, Pitch = .93f, Fx = Fx.Comm,
+        ["kell"] = new Actor { Voice = "kokoro:17", Wpm = 180, SayRate = 175, Pitch = 0.97f, Fx = Fx.Comm,
             Hp = 280, Lp = 2800, Order = 4, PeakHz = 1200, PeakDb = 2.5f, LowShelfDb = 3, Drive = .5f, Hoarse = .05f,
             CompDb = -22, CompRatio = 5, NoiseDb = -34, Crackle = 1.4f, Squelch = true,
             Note = "scavenger boss; cheap scavenger radio" },
         // Station announcer: cold, measured, ceiling horns in a huge concourse.
-        ["pa"] = new Actor { Voice = "Tessa", Wpm = 165, SayRate = 120, Pitch = .97f, RateJitter = 0, Fx = Fx.PA,
+        ["pa"] = new Actor { Voice = "kokoro:5", Wpm = 165, SayRate = 175, Pitch = 1f, RateJitter = 0, Fx = Fx.PA,
             Hp = 300, Lp = 5200, Order = 4, PeakHz = 2200, PeakDb = 2, HighShelfDb = -1, CompDb = -24, CompRatio = 4,
             RoomMix = .34f, RoomT60 = 3.2f, PreDelayMs = 55,
             Note = "station announcer; ceiling horns, big concourse reverb" },
         // Recovery-team mercs: shouted barks through a half-mask. Three alternating synth voices.
-        ["merc"] = new Actor { Voice = "Reed (English (US))", Alts = new[] { "Reed (English (US))", "Rocko (English (US))", "Eddy (English (US))" },
-            Wpm = 205, SayRate = 190, Pitch = 1.06f, RateJitter = .05f, Prefix = "[[pmod 70]]", Fx = Fx.Dry,
+        ["merc"] = new Actor { Voice = "kokoro:15", Alts = new[] { "kokoro:15", "kokoro:12", "kokoro:11" },
+            Wpm = 205, SayRate = 190, Pitch = 1f, RateJitter = .05f, Fx = Fx.Dry,
             Hp = 190, Lp = 7000, PeakHz = 2600, PeakDb = 6, PeakQ = .9f, LowShelfDb = -2, Drive = .6f, Hoarse = .06f,
             CombMs = .9f, CombFb = .25f, CompDb = -26, CompRatio = 6, RoomMix = .1f, RoomT60 = .5f,
             Note = "shouted barks, slightly distorted, through a half-mask" },
         // Grey-armour boarders: flat military tone through a sealed helmet with a voice filter.
-        ["boarder"] = new Actor { Voice = "Fred", Wpm = 175, SayRate = 140, Pitch = .92f, RateJitter = .02f, Prefix = "[[pmod 0]]", Fx = Fx.Helmet,
+        ["boarder"] = new Actor { Voice = "kokoro:16", Wpm = 175, SayRate = 175, Pitch = 0.98f, RateJitter = .02f, Fx = Fx.Helmet,
             Hp = 380, Lp = 2700, Order = 4, PeakHz = 1000, PeakDb = 6, PeakQ = 2, Drive = .35f,
             CombMs = 1.4f, CombFb = .45f, CompDb = -24, CompRatio = 6, NoiseDb = -44, Crackle = .2f, Squelch = true, RoomMix = .04f,
             Note = "flat military tone through a sealed helmet filter" },
     };
 
     // Unknown actors (new ones added to Script.cs before the cast is updated) get this, with a warning.
-    public static readonly Actor Fallback = new Actor { Voice = "Grandpa (English (UK))", Wpm = 180, Pitch = .98f, Fx = Fx.Comm,
+    public static readonly Actor Fallback = new Actor { Voice = "kokoro:11", Wpm = 180, Pitch = .98f, Fx = Fx.Comm,
         Hp = 300, Lp = 3800, Order = 4, PeakHz = 1800, PeakDb = 2, Drive = .15f, CompDb = -20, CompRatio = 4,
         NoiseDb = -42, Crackle = .4f, Squelch = true, Note = "fallback for unknown actors (generic relay)" };
 
@@ -393,8 +393,38 @@ public static class VoiceBake {
         return y;
     }
 
+    /// Kokoro v1.0 (Apache-2.0) via Art/Audio/kokoro_say.py. Voice "kokoro:<speaker id>"; rate 175 = natural speed.
+    static string jediRoot;
+    static void Kokoro(string voice, int rate, string txt, string outWav) {
+        if (jediRoot == null) {
+            var d = new DirectoryInfo(Directory.GetCurrentDirectory());
+            while (d != null && !File.Exists(Path.Combine(d.FullName, "Art/Audio/kokoro_say.py"))) d = d.Parent;
+            if (d == null) throw new Exception("Art/Audio/kokoro_say.py not found above " + Directory.GetCurrentDirectory());
+            jediRoot = d.FullName;
+        }
+        string py = Path.Combine(jediRoot, "Art/Audio/.tools/env/bin/python"), script = Path.Combine(jediRoot, "Art/Audio/kokoro_say.py");
+        string speed = (rate / 175.0).ToString("0.###", CultureInfo.InvariantCulture);
+        string args = "\"" + script + "\" " + voice.Substring(7) + " " + speed + " \"" + txt + "\" \"" + outWav + "\" " + SampleRate;
+        string error = "";
+        for (int attempt = 0; attempt < 2; attempt++) {
+            if (File.Exists(outWav)) File.Delete(outWav);
+            var psi = new ProcessStartInfo(py, args) { UseShellExecute = false, RedirectStandardError = true, RedirectStandardOutput = true, CreateNoWindow = true };
+            using (var p = System.Diagnostics.Process.Start(psi)) {
+                var err = p.StandardError.ReadToEndAsync(); var outp = p.StandardOutput.ReadToEndAsync();
+                if (!p.WaitForExit(120000)) { try { p.Kill(); } catch { } error = "kokoro timed out"; continue; }
+                p.WaitForExit();
+                string log = err.Wait(1000) ? err.Result : "";
+                foreach (var l in log.Split('\n')) if (l.Contains("OOV")) Console.WriteLine("[VoiceBake] " + l.Trim());
+                if (p.ExitCode == 0 && File.Exists(outWav) && new FileInfo(outWav).Length > 1000) return;
+                error = "kokoro failed (" + p.ExitCode + "): " + log.Trim();
+            }
+        }
+        throw new Exception(error + " (voice '" + voice + "')");
+    }
+
     /// Runs `say`, with a timeout and retries: under heavy system load the speech service occasionally stalls.
     static void Say(string voice, int rate, string txt, string outWav) {
+        if (voice.StartsWith("kokoro:")) { Kokoro(voice, rate, txt, outWav); return; }
         string args = "-v \"" + voice + "\" -r " + rate + " --data-format=LEI16@" + SampleRate + " -o \"" + outWav + "\" -f \"" + txt + "\"";
         string error = "";
         for (int attempt = 0; attempt < 3; attempt++) {

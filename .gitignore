@@ -12,6 +12,7 @@
 !.engine/balance
 !.engine/base-pipeline
 !.engine/base-renderer
+!.engine/unreal-run
 .godot/
 
 # --- Builds ---
@@ -80,3 +81,14 @@ Art/Environment/UnityStaging/Assets/Environment/
 
 # --- Playtest bot output (regenerable) ---
 Art/Playtest/
+Art/Audio/Music/suno/*.mp3
+Art/Audio/Music/suno/*.wav
+Art/Audio/Music/suno/*.m4a
+
+# Unreal port (Unreal/Departure): generated and local files
+Unreal/**/Binaries/
+Unreal/**/Intermediate/
+Unreal/**/Saved/
+Unreal/**/DerivedDataCache/
+Unreal/**/*.xcworkspace/
+Unreal/**/.vscode/

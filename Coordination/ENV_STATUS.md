@@ -237,3 +237,12 @@ This work was done across several sessions and never logged here. The full how-t
 - Difficulty: boarders do damage 9 (was 8), spread 1.7 (was 1.9), rest 1.1–1.9 s (was 1.3–2.2); drones do damage 5 with a burst of 3; player regen is 28/s after 4.5 s (was 34/s after 4 s).
 - Check covers the omen on every run, and the hawker and refugees on odd runs. All 4 routes PASS.
 - Audio upgrade (Kokoro v1.0 voices, Kenney CC0 SFX, CC0 music) is waiting on the user's OK to download.
+
+## 2026-12-16 · AUDIO: KOKORO VOICES + KENNEY FOLEY
+- Voices: all 92 lines are rebaked with Kokoro v1.0 (Apache-2.0) via sherpa-onnx (`Art/Audio/kokoro_say.py`; the model is in `Art/Audio/.tools/kokoro-multi-lang-v1_0`, not committed). `VoiceBake.Say` routes `kokoro:<id>` voices to it. The cast table is in `Art/Audio/VOICE_CAST.md`.
+- The bake took 526 s: 861 s of audio at -16.0 LUFS. No per-line duration changed badly compared with the macOS bake. Alignment and speech curves cover all 92 lines.
+- Pronunciation: `Art/Audio/lexicon-extra.txt` for names, plus derived possessives, contractions and inflections, and numbers spelled out.
+- SFX: 25 Kenney CC0 recordings in `Resources/Sfx` (`KENNEY_LICENSE.txt`). `Combat/Foley.cs` blends them under the synth blaster, enemy shots, scatter boom, vent, draw, kill and impacts at startup (`Foley.Apply` at the end of `Synth.Make`). `Editor/SfxImport.cs` imports them decompressed so their samples can be read.
+- Hangar ambience: an engine room-tone loop, a bay-mouth hum (3D), and a shuttle thruster loop during the stranger lift.
+- Check: all 4 routes PASS (Art/Playtest/run8); no missing-Sfx warnings.
+- Open: music is unchanged (the user has a Suno subscription, which could provide scored tracks). Committing the voice WAVs is a decision for the user. I have not done a listening pass on the mix.

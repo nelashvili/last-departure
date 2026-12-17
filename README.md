@@ -12,11 +12,12 @@ Chapter one is playable on macOS (Apple Silicon). An automated test plays all fo
 ## Building
 You need Unity 6000.3.30f1 and macOS. Some generated content is not stored in git:
 1. Characters: run `Art/Actors/rebuild.sh`. It needs Node 20+, Python 3 with NumPy, and FFmpeg, and downloads the generator on first run.
-2. Voices: run `Art/Audio/bake_voices.sh`. It uses the macOS system voices, which are personal-use only, so those clips are not redistributed.
+2. Voices: run `Art/Audio/bake_voices.sh`. It renders every line with Kokoro v1.0 (Apache-2.0) through sherpa-onnx. The model goes in `Art/Audio/.tools/kokoro-multi-lang-v1_0` and is not committed; see `Art/Audio/VOICE_CAST.md` for setup.
 3. Open `Veyra/` in Unity, or build with `Observatory.IntroBuild`.
 
 ## Licences
 - Code (all `.cs`, `.py`, `.sh`, shaders and tools): **GPL-3.0**, see `LICENSE`.
 - Original art, textures, meshes, music and text in this repository: **CC BY-SA 4.0**.
 - Character base data: MakeHuman, **CC0 1.0** (`Art/Actors/MakeHuman-LICENSE.txt`). Motion capture comes from the CMU Graphics Lab database.
-- Voices: not included. See `Art/Audio/VOICE_CAST.md`.
+- Voices: rendered locally with Kokoro v1.0 (model and voices **Apache-2.0**, via sherpa-onnx). The baked clips are not committed yet. See `Art/Audio/VOICE_CAST.md`.
+- Sound effects in `Veyra/Assets/Resources/Sfx`: Kenney Sci-Fi Sounds and Interface Sounds, **CC0 1.0** (`KENNEY_LICENSE.txt`), layered with our own synthesised sounds (`Vista/Combat/Synth.cs`, `Foley.cs`).

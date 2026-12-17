@@ -1,43 +1,49 @@
 # The Last Departure: voice cast and pipeline
 
-All dialogue is rendered offline with the macOS `say` command (built-in system voices) and processed by a C# DSP chain in `Veyra/Assets/Editor/VoiceBake.cs`. There are no paid services, no downloads and no extra Unity packages.
+All dialogue is rendered offline with **Kokoro v1.0** (82M-parameter neural TTS, Apache-2.0) through **sherpa-onnx**. A C# DSP chain in `Veyra/Assets/Editor/VoiceBake.cs` then gives each character a channel (radio, helmet, PA, room) and matches loudness. No audio leaves the machine.
 
-## Licence: read this before shipping
-The macOS software licence on this machine (`/Library/Documentation/License.lpdf`, macOS 27.2.1, section 2.F "Voices") says:
+## Licence
+- Kokoro's model and voices are Apache-2.0, so the rendered clips can be redistributed, including in builds we share.
+- The WAVs (`Veyra/Assets/Resources/Voice/*.wav`) are still gitignored for now. Committing them is the user's call. A fresh clone regenerates them with `Art/Audio/bake_voices.sh`.
+- The older macOS `say` path is still in `VoiceBake.Say()` for any voice name that does not start with `kokoro:`, but no actor uses it. Apple's licence makes `say` output personal-use only, so it must not come back into a shared build.
 
-> you may: (i) use the system voices included in the Apple Software ("System Voices") (1) while running the Apple Software and (2) to create your own original content and projects for your personal, non-commercial use … No other creation or use of the System Voices … is permitted by this License, including but not limited to the use, reproduction, display, performance, recording, publishing or redistribution of any of the System Voices … in a profit, non-profit, public sharing or commercial context.
-
-Honest position:
-- Rendering these clips and playing them in our own local builds is personal, non-commercial use, so it is covered.
-- Distributing a build that contains these clips is not covered by the licence. That includes free itch.io uploads, festival or jam submissions, public demos and anything sold. It makes no difference that the voices are pitch-shifted, filtered or mixed.
-- So the baked voices are temp/scratch VO. Before any public release, replace them with licensed VO, either human actors or a TTS engine whose licence allows redistribution. The pipeline is built for that swap: `Voice.Play(id)` only loads `Resources/Voice/<id>`, so any WAVs dropped there with the same ids will work. Adding a different renderer to VoiceBake would mean replacing `Say()`.
+## Setup (local only, not committed)
+- Model: `Art/Audio/.tools/kokoro-multi-lang-v1_0/` (sherpa-onnx release `kokoro-multi-lang-v1_0.tar.bz2`, about 311 MB). It includes `lexicon-us-en.txt` and `lexicon-gb-en.txt`.
+- Python environment: `Art/Audio/.tools/env` (sherpa-onnx 2.0.4, numpy).
+- Renderer: `Art/Audio/kokoro_say.py <speaker id> <speed> <text file> <out.wav> <rate>`, called by `VoiceBake.Kokoro()` for `kokoro:<id>` voices. SayRate 175 means speed 1.0.
+- Pronunciation:
+  - Speaker IDs 20–27 (British) use the GB lexicon; all others use the US lexicon.
+  - `Art/Audio/lexicon-extra.txt` (committed) adds the invented names: Sava, Talla, Tessaly, Sith, Ryn/Rinn, Ivo, Kell, wingmate.
+  - `derive()` builds missing possessives ('s), contractions ('ll, 're, 've, 'd) and simple inflections (-s, -es, -ies, -ed) from a known stem.
+  - Numbers are spelled out ("641" is read as "six forty one").
+  - Words still unknown are skipped by sherpa-onnx with an `OOV word skipped` warning, which the bake prints.
+- Lip sync after a bake: `.engine/sync/bin/python Art/Actors/align.py` then `speech.py`. Add new invented words to the glossary in `align.py` as well.
 
 ## Cast (VoiceBake.Cast)
-Wpm is the target set in the cast table, measured on a reference paragraph. "Line wpm" is what the real lines measured, including pauses. Statistics come from the 200-line lab bake (DSP v7).
+Speaker IDs were confirmed by measured F0: 0–10 are US female, 11–19 US male, 20–23 GB female and 24–27 GB male.
 
-| Actor | Role | System voice | Pitch (resample) | Target / line wpm | Treatment | Centroid Hz | Median F0 Hz |
-|---|---|---|---|---|---|---|---|
-| sava | Smooth, older, controlling broker (F) | Moira (en_IE) | 0.88 | 158 / 121 | Private channel: wide (120 Hz to 6.2 kHz), warm low shelf +3.5 dB, darker top, almost no hiss, soft squelch | 984 | 167 |
-| ivo | Jovial, rough salvage dealer (M) | Daniel (en_GB) | 0.86 | 195 / 151 | Stall relay: 200 Hz to 4.3 kHz, chesty, tanh drive 0.35, breathiness, hiss, crackle | 1475 | 101 |
-| talla | Tired, warm ex-tug pilot and mother (F) | Karen (en_AU) | 0.95 | 150 / 117 | Civilian handset: 240 Hz to 3.9 kHz at 24 dB/oct, warm, dark top, a little breath, crackly link | 1313 | 179 |
-| ryn | Calm, sharp field medic (F) | Samantha (en_US) | 1.04 | 190 / 152 | Medical relay: 380 Hz to 4.8 kHz, +5 dB presence at 2.9 kHz, crisp | 1711 | 185 |
-| courier | Frightened, hoarse (M) | Aman (en_IN) | 1.05 | 204 / 158-184 | In person in the pod: dry, heavy breath noise, tremor and vibrato wobble, small metal room | 2722 | 146 |
-| officer | Bored, bureaucratic customs officer (M) | Rishi (en_IN), `[[pmod 15]]` | 0.94 | 160 / 129 | Desk intercom: 450 Hz to 3.3 kHz, nasal +4 dB at 1.4 kHz, ratio-5 compression, flat | 1372 | 108 |
-| kell | Scavenger boss (M) | Ralph | 0.93 | 180 / 141 | Cheap scav radio: 280 Hz to 2.8 kHz, drive 0.5, loud hiss, lots of crackle | 1093 | 69 |
-| pa | Station announcer, cold | Tessa (en_ZA) | 0.97 | 165 / 117 | Ceiling horns at 300 Hz to 5.2 kHz, two distant horn echoes (110 and 230 ms), 3.2 s hall reverb at 34% | 1658 | 178 |
-| merc | Shouted combat barks | Reed / Rocko / Eddy (en_US), rotated per line, `[[pmod 70]]` | 1.06 | 205 / 156 | Shout: +6 dB at 2.6 kHz, drive 0.6, half-mask comb, heavy compression, short room | 2271 | 118 |
-| boarder | Flat military tone through a helmet | Fred, `[[pmod 0]]` | 0.92 | 175 / 122 (barks) | Sealed helmet: 380 Hz to 2.7 kHz, resonant +6 dB at 1 kHz, 1.4 ms box comb, drive, radio clicks | 1184 | 97 |
-| (fallback) | Any unknown actor, with a warning | Grandpa (English (UK)) | 0.98 | 180 | Generic relay | 1044 | 93 |
+| Actor | Role | Kokoro speaker | Treatment |
+|---|---|---|---|
+| ryn | Calm, sharp field medic (F) | 3 af_heart | Medical relay, crisp presence |
+| sava | Smooth, controlling broker (F) | 21 bf_emma (pitch 0.98) | Private channel, wide and warm |
+| ivo | Jovial salvage dealer (M) | 26 bm_george | Stall relay, chesty, light drive |
+| talla | Tired, warm ex-tug pilot and mother (F) | 9 af_sarah | Civilian handset, crackly |
+| courier | Frightened, hoarse (M) | 18 am_puck (pitch 1.02) | In person, breath, tremor, small room |
+| officer | Bored customs officer (M) | 13 am_eric | Desk intercom, nasal, compressed |
+| kell | Scavenger boss (M) | 17 am_onyx (pitch 0.97) | Cheap scavenger radio |
+| pa | Station announcer | 5 af_kore | Ceiling horns, hall reverb |
+| merc | Combat barks | 15 am_liam / 12 am_echo / 11 am_adam (rotated) | Shout through a half-mask |
+| boarder | Flat military tone (M) | 16 am_michael (pitch 0.98) | Sealed helmet, radio clicks |
+| dock | Injured dockhand, Hangar Three (M) | 27 bm_lewis | In person, big hall |
+| hawker | Relic hawker (F) | 22 bf_isabella | In person, cantina |
+| refugee | Refugee mother (F) | 4 af_jessica | In person |
+| elder | Old refugee, sceptical (M) | 24 bm_daniel (pitch 0.98) | In person, tremor |
+| (fallback) | Unknown actor, with a warning | 11 am_adam | Generic relay |
 
-`nar` is not voiced. To add an actor, add an entry to `Cast`. Unknown actors still bake, using the fallback voice, and the bake prints a warning naming the actor.
-
-Distinctness:
-- Every actor's mean spectral centroid differs from the next closest by at least 55 Hz. Most differ by far more.
-- Sava and Ryn differ in voice and accent (Moira, Irish, against Samantha, US), in centroid (984 against 1711 Hz), in pace (121 against 152 line wpm) and in pitch (0.88, lower and older, against 1.04). Their channels are also different (wide and dark against narrow and bright).
-- Talla, Sava and the PA share a similar F0 range, but they use different voices and accents, different treatments and different pace.
+`nar_*` lines are not voiced. The 2026-12-16 bake rendered 92 lines, 861 s in total, all at -16.0 LUFS with peaks at or below -1.5 dBFS.
 
 ## DSP chain (per line)
-1. Render: `say -v <voice> -r <SayRate> --data-format=LEI16@24000 -f <text>`. Spoken-text fixes in `Pronounce` turn Ryn into "Rinn", K-17 into "K 17" and `/` and newlines into pauses.
+1. Render: Kokoro via `kokoro_say.py` (or `say` for a non-kokoro voice). Spoken-text fixes in `Pronounce` turn Ryn into "Rinn", K-17 into "K 17" and `/` and newlines into pauses.
 2. Trim the silence. Shift pitch and formants by resampling with Hermite interpolation.
 3. Tempo:
    - System voices barely follow `-r`; neural voices hardly slow down at all. So each voice/rate pair is calibrated on a reference paragraph, taking the median of 3 renders.

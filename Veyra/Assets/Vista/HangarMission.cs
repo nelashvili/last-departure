@@ -16,6 +16,10 @@ public sealed partial class Departure {
         Add("console","Dock control  /  pad one",-5f,7.9f);
         Add("ramp","Morrow  /  boarding ramp",1.9f,6.6f);
         if(stage==Phase.Hangar&&!hangarCleared)StartCoroutine(HangarArrive());
+        // ambience: low engine room tone everywhere, a larger engine hum out at the bay mouth
+        Foley.Loop(walk.gameObject,"spaceEngineLow_001",.22f,.8f);
+        var bay=new GameObject("Bay hum");bay.transform.position=new V(19.5f,4,5);
+        Foley.Loop(bay,"spaceEngineLarge_001",.3f,.7f,true);
     }
     void HangarReset(){hangarCleared=dockFreed=dockAboard=fieldWindow=false;witness=-1;}
     IEnumerator HangarArrive(){
@@ -72,6 +76,7 @@ public sealed partial class Departure {
         var start=shuttle?shuttle.transform.position:V.zero;
         var startRot=shuttle?shuttle.transform.rotation:Quaternion.identity;
         Chime(52,.5f);
+        var thrust=shuttle?Foley.Loop(shuttle,"thrusterFire_000",.55f,.9f,true):null;
         StartCoroutine(Turn(new V(8,5.5f,-4),audit?.1f:1.4f));
         float t=0,lift=audit?.4f:3.2f;
         while(t<lift){
@@ -107,6 +112,7 @@ public sealed partial class Departure {
             if(shuttle){shuttle.transform.position=V.Lerp(hover,start,k);shuttle.transform.rotation=Quaternion.Slerp(shuttle.transform.rotation,startRot,k);}
             yield return null;
         }
+        if(thrust)Destroy(thrust);
         if(blade)Destroy(blade);
         eye.fieldOfView=57;
         Cast.ShowStranger(false);

@@ -137,5 +137,6 @@ static class Synth {
         { var d=Buf(.22f);for(int i=0;i<d.Length;i++){float t=i/(float)Rate;d[i]=(Mathf.Sin(tau*1900*t)+Mathf.Sin(tau*2850*t)*.5f)*Mathf.Exp(-t*22);}Kill=Clip("kill",d,.5f);}
         { var d=Buf(.3f);for(int i=0;i<d.Length;i++){float t=i/(float)Rate;float f=t<.12f?1300:980;d[i]=Mathf.Sin(tau*f*t)*(t<.1f||t>.14f?1:0)*Mathf.Exp(-t*6);}Warn=Clip("warn",d,.4f);}
         { var d=Buf(.12f);float lp=0;for(int i=0;i<d.Length;i++){float t=i/(float)Rate;lp+=(N()-lp)*.15f;d[i]=lp*Mathf.Exp(-t*50)+Mathf.Sin(tau*90*t)*Mathf.Exp(-t*60)*.5f;}Step=Clip("step",d,.5f);}
+        Foley.Apply();
     }
 }
